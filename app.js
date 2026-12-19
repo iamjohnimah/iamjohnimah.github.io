@@ -3,27 +3,32 @@ const $ = selector => document.querySelector(selector)
 const main = $('main'), modal = $('dialog')
 const key = 'project-affiliate:saved:v1'
 let saved = new Set()
+function restoreSaved(){
 try {
   saved = new Set(JSON.parse(localStorage.getItem(key) || '[]').filter(id => Number.isInteger(id) && products[id]))
 } catch {}
+}
+restoreSaved()
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 6-1 12 6 18-1 26 5 21 12Z"/></svg>'
 const price = p => '$' + p.price.toLocaleString('en-US')
+const url = p=>'./'+p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
+const views = ['Studio','Front','Side','Three-quarter']
 const photo = (p, view = -1) => {
   const angle = view >= 0
   const col = p.tile % (angle ? 4 : 2)
   const row = angle ? view : Math.floor(p.tile % 4 / 2)
   const sheet = (angle ? 'angles' : '') + Math.floor(p.tile / 4)
-  return `<span class="frame"><span class="tile" role="img" aria-label="${p.color} ${p.name}" style="background-image:url(./assets/${sheet}.jpg);background-size:${angle?'400% 300%':'200% 200%'};background-position:${angle?col*100/3:col*100}% ${angle?row*50:row*100}%"></span></span>`
+  return `<span class="frame"><span class="tile" role="img" aria-label="${p.color} ${p.name}, ${views[view+1]} view" style="background-image:url(./assets/${sheet}.jpg);background-size:${angle?'400% 300%':'200% 200%'};background-position:${angle?col*100/3:col*100}% ${angle?row*50:row*100}%"></span></span>`
 }
 function saveButton(p, label=false) {
   const active = saved.has(p.id)
-  return `<button class="save" data-id="${p.id}" aria-label="Save ${p.name}" aria-pressed="${active}">${heart}${label ? '<span>'+(active?'Saved':'Save item')+'</span>':''}</button>`
+  return `<button class="save" data-id="${p.id}" aria-label="Save item, ${p.name}" aria-pressed="${active}">${heart}${label ? '<span>'+(active?'Saved':'Save item')+'</span>':''}</button>`
 }
 function card(p) {
-  return `<article><button class="product" data-product="${p.id}">${photo(p)}<b>${p.brand}</b>${p.name}<small>${price(p)}</small></button>${saveButton(p)}</article>`
+  return `<article><a class="product" href="${url(p)}">${photo(p)}<b>${p.brand}</b>${p.name}<small>${price(p)}</small></a>${saveButton(p)}</article>`
 }
 function story(id, route, title, action) {
-  return `<a class="story" href="#${route}">${photo(products[id])}<div>${title?'<h2>'+title+'</h2>':''}<u>${action}</u></div></a>`
+  return `<div class="story"><a href="${url(products[id])}" aria-label="View ${products[id].name}">${photo(products[id])}</a><div>${title?'<h2>'+title+'</h2>':''}<a href="#${route}"><u>${action}</u></a></div></div>`
 }
 function home() {
   main.innerHTML = `<a class="band" href="#Evening">The Evening Edit <u>Explore the collection</u></a>
@@ -53,12 +58,19 @@ function listing() {
     ${select('brand','All designers')}${select('cat','All categories')}${select('sizes','All sizes')}
     <select id="sort" aria-label="Sort"><option>Featured</option><option>Price low to high</option><option>Price high to low</option></select></div>
     <div class="summary"><span role="status"></span><button id="reset">Clear filters</button></div><div class="grid"></div></section>`
+  const fields = [...document.querySelectorAll('.filters input, .filters select')]
+  const state = history.state
+  if(state?.route===route && Array.isArray(state.filters)){
+    fields.forEach((el,i)=>{el.value=state.filters[i] || ''})
+  }
   $('.filters').oninput = results
   $('#reset').onclick = () => { $('.filters input').value=''; document.querySelectorAll('select').forEach(s=>s.selectedIndex=0); results() }
   results()
-  if(route==='Search') $('.filters input').focus()
+  if(route==='Search') $('.filters input').focus({preventScroll:true})
 }
 function results() {
+  const filters = [...document.querySelectorAll('.filters input, .filters select')].map(el=>el.value)
+  try { history.replaceState({route,filters},'') } catch {}
   const clean = s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   const terms = clean($('.filters input').value.trim()).split(/\s+/)
   const items = scope.filter(p => {
@@ -75,30 +87,59 @@ function show(body) {
   modal.showModal()
   modal.scrollTop=0
 }
-function detail(p) {
-  show(`<div class="detail"><div><div id="image">${photo(p)}</div><div class="views">${['Studio','Front','Side','Three-quarter'].map((v,i)=>`<button aria-pressed="${!i}" data-view="${i-1}">${v}</button>`).join('')}</div></div>
-  <section><small>DEMO SAMPLE</small><h2 id="heading">${p.brand}</h2>${p.name}<p>${price(p)} · ${p.color}</p><p>${p.fit}</p>
-  <fieldset><legend>Sample size</legend>${p.sizes.map(s=>`<label><input type="radio" name="size"><span>${s}</span></label>`).join('')}</fieldset>
-  ${saveButton(p,true)}<p class="note">Generated views may vary. Retailer links and checkout are unavailable.</p></section></div>`)
-  $('.views').onclick = e => {
-    if (!e.target.matches('button')) return
-    $('#image').innerHTML=photo(p,Number(e.target.dataset.view))
-    for (const b of $('.views').children) b.setAttribute('aria-pressed',b===e.target)
+function gallery(p) {
+  let index=0
+  const stage=$('.stage'), thumbs=[...document.querySelectorAll('[data-view]')]
+  function select(n){
+    index=(n+views.length)%views.length
+    $('#image').innerHTML=photo(p,index-1)
+    $('#image').setAttribute('aria-label','Zoom '+p.color+' '+p.name+', '+views[index]+' view')
+    $('#caption').textContent=views[index]+' · '+(index+1)+' of '+views.length
+    thumbs.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+    $('#image').setAttribute('aria-pressed','false')
   }
+  thumbs.forEach((button,i)=>button.onclick=()=>select(i))
+  $('.previous').onclick=()=>select(index-1)
+  $('.next').onclick=()=>select(index+1)
+  $('.gallery').onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key)) return
+    e.preventDefault()
+    select(index+(e.key==='ArrowRight'?1:-1))
+    if(thumbs.includes(e.target)) thumbs[index].focus()
+  }
+  let start
+  stage.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+  stage.ontouchend=e=>{
+    if(!start) return
+    const end=e.changedTouches[0], dx=end.clientX-start.clientX
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.5) select(index+(dx<0?1:-1))
+    start=null
+  }
+  const image=$('#image')
+  image.onclick=()=>image.setAttribute('aria-pressed',image.getAttribute('aria-pressed')!=='true')
+  image.onpointermove=e=>{
+    if(e.pointerType!=='mouse') return
+    const rect=image.getBoundingClientRect()
+    image.style.setProperty('--point',((e.clientX-rect.left)/rect.width*100)+'% '+((e.clientY-rect.top)/rect.height*100)+'%')
+  }
+  select(0)
+  syncSaved()
 }
-function count(){ $('#saved').innerHTML=heart+(saved.size||'') }
+function count(){
+  $('#saved').setAttribute('aria-label','Saved items, '+saved.size)
+  $('#saved').innerHTML=heart+(saved.size||'') }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(e.target===modal || b?.matches('.close')) return modal.close()
   if(!b) return
   if(b.matches('[data-about]')) show('<section class="about"><h2 id="heading">Project Affiliate</h2><p>These 12 demo samples use generated images and illustrative prices and sizes. The catalog is disconnected. New Arrivals is a sample selection.</p><p>Hearts save items in this browser when storage is available. There are no accounts, purchases or affiliate links.</p></section>')
-  if(b.matches('[data-search]')) {if(route==='Search') $('.filters input').focus(); else location.hash='Search'}
-  if(b.dataset.product) detail(products[b.dataset.product])
+  if(b.matches('[data-search]')) {if(route==='Search') $('.filters input').focus({preventScroll:true}); else location.href='./index.html#Search'}
+  if(b.matches('.skip')) { main.focus(); main.scrollIntoView() }
   if(b.dataset.move) {
     const rail=$('.rail'), direction=Number(b.dataset.move)
     const end=rail.scrollWidth-rail.clientWidth
     const next=direction>0 && rail.scrollLeft>=end-2?0:direction<0 && rail.scrollLeft<2?end:rail.scrollLeft+direction*(rail.children[1].offsetLeft-rail.children[0].offsetLeft)
-    rail.scrollTo({left:next,behavior:'smooth'})
+    rail.scrollTo({left:next,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
   if(b.dataset.id) {
     const id=Number(b.dataset.id)
@@ -109,18 +150,46 @@ document.addEventListener('click',e=>{
       el.setAttribute('aria-pressed',saved.has(id))
       if(el.querySelector('span')) el.querySelector('span').textContent=saved.has(id)?'Saved':'Save item'
     })
-    if(route==='Saved') { scope=products.filter(p=>saved.has(p.id)); results() }
+    if(route==='Saved') {
+      const cards=[...document.querySelectorAll('.grid .save')]
+      const index=cards.indexOf(b)
+      scope=products.filter(p=>saved.has(p.id))
+      results()
+      const next=document.querySelectorAll('.grid .save')
+      ;(next[index] || next[index-1] || $('#reset')).focus()
+    }
   }
 })
-function render(){
+function render(event){
   modal.close()
   route=location.hash.slice(1)
   if(!Object.hasOwn(titles,route)) route='Home'
   document.title=titles[route]+' | Project Affiliate'
   document.querySelectorAll('header a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+route?'page':'false'))
   route==='Home'?home():listing()
-  window.scrollTo(0,0)
+  if(event) {
+    if(route!=='Search') main.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }
 }
-window.onhashchange=render
+
 count()
-render()
+if(main.hasAttribute('data-item')) {
+  gallery(products[Number(main.dataset.item)])
+} else {
+  window.onhashchange=render
+  render()
+}
+// A page restored from the browser cache may have stale heart states.
+function syncSaved(){
+  restoreSaved()
+  count()
+  if(route==='Saved') {scope=products.filter(p=>saved.has(p.id)); results()}
+  for(const el of document.querySelectorAll('[data-id]')){
+    const active=saved.has(Number(el.dataset.id))
+    el.setAttribute('aria-pressed',active)
+    if(el.querySelector('span')) el.querySelector('span').textContent=active?'Saved':'Save item'
+  }
+}
+window.addEventListener('pageshow',e=>{if(e.persisted) syncSaved()})
+window.addEventListener('storage',e=>{if(e.key===key || e.key===null) syncSaved()})
