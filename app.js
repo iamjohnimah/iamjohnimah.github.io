@@ -9,9 +9,79 @@ function saveButton(p, label=false, active=false) {
   return `<button class="save" data-id="${p.id}" aria-label="Save item, ${p.name}" aria-pressed="${active}">${heart}${label ? '<span>'+(active?'Saved':'Save item')+'</span>':''}</button>`
 }
 function productCard(p,mode=0,active=false) {
-  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span></a>${saveButton(p,false,active)}</article>`
+  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span></a>${saveButton(p,false,active)}<button class="peek" data-title="${p.name}" data-peek="${p.id}" aria-label="Next photo of ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 6v15h14M8 14l4-4 3 3 2-2 4 4"/></svg><span>${mode+1} / ${p.images.length}</span></button></article>`
 }
 
+
+// A local two-piece styling desk. Suggestions use categories, never fit or availability.
+const complements={Tops:'Bottoms',Bottoms:'Tops',Knitwear:'Bottoms',Outerwear:'Bottoms',Dresses:'Shoes',Shoes:'Accessories',Accessories:'Outerwear'}
+function desk(anchor){
+ const seed=anchor||bySlug.get(editorial.edits[0].pieces[0])
+ const group=cat=>products.filter(p=>p.dept===seed.dept&&p.cat===cat&&p!==seed)
+ const right=group(complements[seed.cat]||'Accessories')
+ if(!right.length)return
+ const left=anchor?[seed]:[seed,...group(seed.cat)]
+ let i=0,j=0
+ const panel=$('.desk')
+ panel.innerHTML=`<div class="intro"><span>Style desk</span><h2>${anchor?'Pair it with':'Mix &amp; match'}</h2><p>${anchor?'Try a different pairing from the same department.':'Switch one piece at a time. Tap a heart to keep your picks.'}</p>
+ <div class="mixControls">${anchor?'':'<button data-swap="0">Switch '+seed.cat.toLowerCase()+'</button>'}<button data-swap="1">Switch ${right[0].cat.toLowerCase()}</button></div></div>
+ <div class="pair"><div class="firstPiece"></div><div class="lastPiece"></div></div><span class="sr pairStatus" aria-live="polite"></span>`
+ function paint(side){
+  const p=side?right[j]:left[i]
+  $(side?'.lastPiece':'.firstPiece').innerHTML=card(p)
+ }
+ paint(0);paint(1)
+ panel.onclick=e=>{
+  const b=e.target.closest('[data-swap]')
+  if(!b)return
+  const side=Number(b.dataset.swap)
+  if(side)j=(j+1)%right.length
+  else i=(i+1)%left.length
+  paint(side)
+  $('.pairStatus').textContent=left[i].name+' with '+right[j].name
+ }
+}
+// Buttons stay outside the product link, so clicking the garment always navigates.
+function inspectPhoto(button){
+ const p=products[button.dataset.peek],link=button.parentElement.querySelector('[data-card]')
+ const n=(Number(link.dataset.position??main.dataset.mode??0)+1)%p.images.length
+ const img=link.querySelector('img')
+ link.dataset.position=n
+ img.src='./'+p.images[n]
+ img.alt=button.dataset.title+', '+labels(p)[n]
+ button.querySelector('span').textContent=(n+1)+' / '+p.images.length
+ feedback(labels(p)[n]+' · '+(n+1)+' of '+p.images.length)
+}
+function gridSize(value){
+ const large=value==='large'
+ main.dataset.density=large?'large':'standard'
+ $('.density').setAttribute('aria-pressed',large)
+ try{history.replaceState({...history.state,density:main.dataset.density},'')}catch{}
+}
+
+// Switch product recommendations without leaving the product page.
+function browseRelated(p){
+ const panel=$('.moreLike')
+ const grid=$('.related .grid')
+ const original=grid.innerHTML
+ const options={
+  category:['Similar',null],
+  brand:[p.brand,products.filter(q=>q!==p&&p.brand!=='Retailer'&&p.brand===q.brand)],
+  tone:[p.color,products.filter(q=>q!==p&&p.color!=='Default'&&q.color===p.color&&q.dept===p.dept)]
+ }
+ const visible=Object.entries(options).filter(([,v])=>!v[1]||v[1].length)
+ if(visible.length===1)return
+ panel.innerHTML=visible.map(([k,[name]])=>`<button data-group="${k}" aria-pressed="${k==='category'}">${name}</button>`).join('')
+ panel.onclick=e=>{
+  const b=e.target.closest('[data-group]')
+  if(!b)return
+  const [name,list]=options[b.dataset.group]
+  grid.innerHTML=list?list.slice(0,4).map(card).join(''):original
+  for(const el of panel.querySelectorAll('button'))el.setAttribute('aria-pressed',b===el)
+  for(const el of grid.querySelectorAll('.save'))el.setAttribute('aria-pressed',saved.has(Number(el.dataset.id)))
+  $('.selectionStatus').textContent=(list?Math.min(4,list.length):grid.children.length)+' pieces · '+name
+ }
+}
 
 'use strict'
 const $ = selector => document.querySelector(selector)
@@ -70,19 +140,22 @@ function chooseHue(c){
  hue=c
  for(const el of document.querySelectorAll('[data-hue]'))el.setAttribute('aria-pressed',el.dataset.hue===c)
  $('.paletteResults').innerHTML=paletteResults(c)
+ $('.palette').style?.setProperty?.('--swatch',colors[c])
 }
 
 function home(){
  main.innerHTML=`<section class="hero tone${slide}" aria-label="Featured edits" aria-roledescription="carousel">
  <div id="feature" aria-live="polite" aria-atomic="true">${feature(slide)}</div>
- <div class="controls"><button aria-label="Previous edit" data-step="-1">${carouselArrow}</button>${edits.map((e,i)=>`<button data-slide="${i}" aria-label="Show ${e.title}" aria-pressed="${i===slide}"><span></span></button>`).join('')}<button aria-label="Next edit" data-step="1">${carouselArrow}</button></div></section>
+ <div class="controls"><button aria-label="Previous edit" data-step="-1">${carouselArrow}</button>${edits.map((e,i)=>`<button data-slide="${i}" aria-label="Show ${e.title}" aria-pressed="${i===slide}"><span></span>${e.title}</button>`).join('')}<button aria-label="Next edit" data-step="1">${carouselArrow}</button></div></section>
  <section class="arrivals"><div class="bar"><h2>In rotation</h2>${switcher()}
  <div class="paging"><button data-move="-1" aria-label="Previous products">${carouselArrow}</button><button data-move="1" aria-label="Next products">${carouselArrow}</button></div></div>
  <div class="rail" tabindex="0" role="region" aria-label="Featured products">${picks.map(i=>card(products[i])).join('')}</div></section>
+ <section class="desk" aria-label="Mix and match"></section>
  <section class="editorial" aria-label="Shop departments">${editorial.departments.map(slug=>[bySlug.get(slug).id,bySlug.get(slug).dept]).map(([i,label])=>`<a href="#${label}">${photo(products[i],1)}<span>Shop ${label}</span></a>`).join('')}</section>
- <section class="palette" aria-labelledby="colorTitle">
+ <section style="--swatch:${colors[hue]}" class="palette" aria-labelledby="colorTitle">
   <div class="swatchHeading"><h2 id="colorTitle">Shop by color</h2><div role="group" aria-label="Choose color" class="swatches">${swatches()}</div></div>
   <div class="paletteResults">${paletteResults(hue)}</div></section>`
+ desk()
  $('.controls').onkeydown=editKeys
  let origin
  const featureArea=$('#feature')
@@ -117,6 +190,9 @@ function setMode(n){
      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
        img.animate([{opacity:0.5},{opacity:1}],{duration:180,easing:'ease-out'})
    }
+   link.dataset.position=n
+   const counter=link.parentElement?.querySelector('.peek span')
+   if(counter)counter.textContent=(n+1)+' / '+p.images.length
    img.src='./'+p.images[n]
    img.alt=p.name.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"')+', '+labels(p)[n]
  }
@@ -138,16 +214,23 @@ function listing() {
     ${route==='Search'?'<div class="suggestions"><span>Try</span>'+['Black dress','Denim','Sneakers','Cashmere'].map(t=>'<button data-term="'+t+'">'+t+'</button>').join('')+'</div>':''}
     ${select('brand','All brands')}${select('cat','All categories')}${select('dept','All departments')}
     <select id="sort" aria-label="Sort"><option>Featured</option><option>Price ↑ by currency</option><option>Price ↓ by currency</option></select></div>
-    <div class="summary"><span role="status"></span><button id="reset">Clear filters</button></div><div class="grid"></div><div class="progress"></div></section>`
+    <div class="summary"><span role="status"></span><button class="density" aria-pressed="false">Larger images</button><button id="reset">Clear filters</button></div><div class="grid"></div><div class="progress"></div></section>`
   const fields = [...document.querySelectorAll('.filters input, .filters select')]
   const state = history.state
+  gridSize(state?.density)
   if(state?.route===route && Array.isArray(state.filters)){
     fields.forEach((el,i)=>{el.value=state.filters[i] || ''})
   }
   $('.filters').oninput = ()=>results()
   $('#reset').onclick = () => { $('.filters input').value=''; document.querySelectorAll('select').forEach(s=>s.selectedIndex=0); results() }
   results(state?.route===route?state.visible:undefined)
-  if(route==='Search') $('.filters input').focus({preventScroll:true})
+  if(route==='Search'){
+    const input=$('.filters input')
+    if(!state?.filters && location.hash.startsWith('#Search/')){
+      try{input.value=decodeURIComponent(location.hash.slice(8));results()}catch{}
+    }
+    input.focus({preventScroll:true})
+  }
 }
 const batch=36
 let matches=[],visible=0
@@ -155,7 +238,7 @@ const clean=s=>s.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&q
 const searchIndex=products.map(p=>clean([p.brand,p.name,p.cat,p.color==='Default'?'':p.color,p.dept,p.cat==='Knitwear'?'tops':''].join(' ')))
 function remember(){
   const filters=[...document.querySelectorAll('.filters input, .filters select')].map(el=>el.value)
-  try { history.replaceState({route,filters,visible,mode:Number(main.dataset.mode)},'') } catch {}
+  try { history.replaceState({route,filters,visible,density:main.dataset.density,mode:Number(main.dataset.mode)},'') } catch {}
 }
 function results(limit=batch){
   const terms=clean($('.filters input').value.trim()).split(/\s+/)
@@ -218,6 +301,8 @@ function gallery(p) {
   function select(n){
     index=(n+views.length)%views.length
     $('#image').innerHTML=photo(p,index,true)
+    const other=index===1?0:1
+    $('.companion').innerHTML=stage.dataset.split==='true'?photo(p,other,true)+'<span>'+views[other]+'</span>':''
     $('#image').setAttribute('aria-label','Zoom photo, '+views[index]+' view')
     $('#caption').textContent=views[index]+' · '+(index+1)+' of '+views.length
     thumbs.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
@@ -251,6 +336,13 @@ function gallery(p) {
     const rect=image.getBoundingClientRect()
     image.style.setProperty('--point',((e.clientX-rect.left)/rect.width*100)+'% '+((e.clientY-rect.top)/rect.height*100)+'%')
   }
+  $('.compare').onclick=()=>{
+    const on=stage.dataset.split!=='true'
+    stage.dataset.split=String(on)
+    $('.compare').setAttribute('aria-pressed',on)
+    $('.companion').hidden=!on
+    select(index)
+  }
   select(0)
   syncSaved()
 }
@@ -274,6 +366,9 @@ document.addEventListener('click',e=>{
   }
   if(e.target===modal || b?.matches('.close')) return modal.close()
   if(!b) return
+  if(b.dataset.find){location.href='./index.html#Search/'+encodeURIComponent(b.dataset.find);return}
+  if(b.dataset.peek!==undefined)return inspectPhoto(b)
+  if(b.matches('.density'))return gridSize(main.dataset.density==='large'?'standard':'large')
   if(b.dataset.hue)chooseHue(b.dataset.hue)
   if(b.dataset.term){
     const input=$('.filters input')
@@ -330,7 +425,7 @@ document.addEventListener('keydown',e=>{
 function render(event){
   modal.close()
   main.dataset.mode=history.state?.mode===1?'1':'0'
-  route=location.hash.slice(1)
+  route=location.hash.startsWith('#Search/')?'Search':location.hash.slice(1)
   if(!Object.hasOwn(titles,route)) route='Home'
   document.title=titles[route]+' | Project Affiliate'
   document.querySelectorAll('header a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+route?'page':'false'))
@@ -346,6 +441,8 @@ count()
 if(main.hasAttribute('data-item')) {
   const current=products[Number(main.dataset.item)]
   gallery(current)
+  desk(current)
+  browseRelated(current)
   showRecent(current)
 } else {
   window.onhashchange=render
