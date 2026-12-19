@@ -237,3 +237,51 @@ article .save{right:5px;top:5px}
 button,.thumbs button[aria-pressed=true],input:checked+span{border:2px solid ButtonText}
 [aria-pressed=true],input:checked+span{outline:2px solid Highlight}
 }
+
+/* Public catalog edition */
+body,h1,h2,.info h1,.info h1 span,.band,footer a:first-child{font-family:Arial,"Helvetica Neue",sans-serif}
+h1,h2,.info h1 span{font-weight:500;letter-spacing:-.05em}
+.info h1 span{font-size:clamp(30px,3.15vw,50px);line-height:1.08}
+body{--wine:#453124}
+.mast nav{letter-spacing:.5px}
+.cats{gap:clamp(16px,3vw,60px)}
+.band{background:#f1eee9;letter-spacing:-.035em;font-size:22px}
+.band u{font-size:11px}
+.frame{background:#f6f6f5}
+.frame img.tile{width:100%;height:100%;object-fit:contain;top:50%;left:50%;mix-blend-mode:multiply}
+.story .frame img.tile{object-fit:cover}
+.hero .story:nth-child(2) .frame img.tile,.hero .story:nth-child(3) .frame img.tile{object-fit:contain;top:46%;height:92%}
+.hero .story:nth-child(2) div,.hero .story:nth-child(3) div{padding:0;background:none;bottom:5%;color:#171614}
+.hero .story:nth-child(2) div a,.hero .story:nth-child(3) div a{background:#fffffff2;padding:11px 16px 14px}
+.hero .story:nth-child(2) div a:focus,.hero .story:nth-child(3) div a:focus{outline-color:#1459a2}
+.story div{background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.product,.info,.crumbs,.related,h1{overflow-wrap:anywhere}
+.product b{font-weight:600;font-size:15px}
+.product{font-size:14px}
+.product small{color:#292624}
+.filters select{max-width:100%}
+.gallery{min-width:0;align-items:start}
+.thumbs{position:relative;overflow:auto;max-height:min(55vw,880px);width:100%;padding:4px;scrollbar-width:thin}
+.thumbs button{flex:none}
+.viewer{width:100%;min-width:0}
+.info .save{margin-top:24px}
+.info small{color:#645442}
+#image .tile{transition:scale .2s}
+#image[aria-pressed=true] .tile{scale:1.85}
+footer{flex-wrap:wrap}
+@media(max-width:1050px){
+.thumbs{max-height:none;justify-content:flex-start;gap:6px}
+.thumbs button{width:min(20%,76px)}
+.gallery{align-items:stretch}
+}
+@media(max-width:740px){
+.band{font-size:17px;gap:10px}
+.band u{font-size:10px;letter-spacing:.4px}
+.hero .story:nth-child(2) div a,.hero .story:nth-child(3) div a{padding:8px 8px 11px}
+.story h2{font-size:clamp(19px,5vw,32px)}
+.notice{font-size:10px}
+.filters select{font-size:13px}
+.filters input{font-size:16px}
+footer{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){#image .tile{transition:none}}

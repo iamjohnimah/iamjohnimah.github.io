@@ -1,25 +1,19 @@
 'use strict'
 const $ = selector => document.querySelector(selector)
 const main = $('main'), modal = $('dialog')
-const key = 'project-affiliate:saved:v1'
+const key = 'project-affiliate:public-shop:v3'
 let saved = new Set()
 function restoreSaved(){
 try {
-  saved = new Set(JSON.parse(localStorage.getItem(key) || '[]').filter(id => Number.isInteger(id) && products[id]))
+  saved = new Set(JSON.parse(localStorage.getItem(key) || '[]').map(slug=>products.findIndex(p=>p.slug===slug)).filter(id=>id>=0))
 } catch {}
 }
 restoreSaved()
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 6-1 12 6 18-1 26 5 21 12Z"/></svg>'
-const price = p => '$' + p.price.toLocaleString('en-US')
-const url = p=>'./'+p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
-const views = ['Studio','Front','Side','Three-quarter']
-const photo = (p, view = -1) => {
-  const angle = view >= 0
-  const col = p.tile % (angle ? 4 : 2)
-  const row = angle ? view : Math.floor(p.tile % 4 / 2)
-  const sheet = (angle ? 'angles' : '') + Math.floor(p.tile / 4)
-  return `<span class="frame"><span class="tile" role="img" aria-label="${p.color} ${p.name}, ${views[view+1]} view" style="background-image:url(./assets/${sheet}.jpg);background-size:${angle?'400% 300%':'200% 200%'};background-position:${angle?col*100/3:col*100}% ${angle?row*50:row*100}%"></span></span>`
-}
+const price=p=>p.price
+const url=p=>'./'+p.slug+'.html'
+const labels=p=>p.images.map((_,i)=>i===0?'Product':i===1?'On model':'Detail '+(i-1))
+const photo=(p,index=0,eager=false)=>`<span class="frame"><img class="tile" loading="${eager?'eager':'lazy'}" decoding="async" alt="${p.name}, ${labels(p)[index]}" src="./${p.images[index]}"></span>`
 function saveButton(p, label=false) {
   const active = saved.has(p.id)
   return `<button class="save" data-id="${p.id}" aria-label="Save item, ${p.name}" aria-pressed="${active}">${heart}${label ? '<span>'+(active?'Saved':'Save item')+'</span>':''}</button>`
@@ -28,35 +22,33 @@ function card(p) {
   return `<article><a class="product" href="${url(p)}">${photo(p)}<b>${p.brand}</b>${p.name}<small>${price(p)}</small></a>${saveButton(p)}</article>`
 }
 function story(id, route, title, action) {
-  return `<div class="story"><a href="${url(products[id])}" aria-label="View ${products[id].name}">${photo(products[id])}</a><div>${title?'<h2>'+title+'</h2>':''}<a href="#${route}"><u>${action}</u></a></div></div>`
+  return `<div class="story"><a href="${url(products[id])}" aria-label="View ${products[id].name}">${photo(products[id], [402,18,9,139].includes(id)?1:0,true)}</a><div>${title?'<h2>'+title+'</h2>':''}<a href="#${route}"><u>${action}</u></a></div></div>`
 }
 function home() {
-  main.innerHTML = `<a class="band" href="#Evening">The Evening Edit <u>Explore the collection</u></a>
+  main.innerHTML = `<a class="band" href="#All">The Collection <u>Explore all 727 pieces</u></a>
   <section class="hero" aria-label="Featured collections">
-  ${story(0,'Women','After Hours','Shop Women')}
-  ${story(1,'Bags','','Shop Handbags')}
-  ${story(3,'Shoes','','Shop Shoes')}
-  ${story(4,'Men','Sharp Tailoring','Shop Men')}</section>
-  <section class="arrivals"><div class="bar"><h1>New Arrivals</h1><a href="#New">View All</a>
-  <button data-move="-1" aria-label="Previous arrivals">‹</button><button data-move="1" aria-label="Next arrivals">›</button></div>
-  <div class="rail">${[5,6,8,7,9,10,2,11,0,3,4,1].map(i=>card(products[i])).join('')}</div></section>
-  <section class="editorial">${story(2,'Clothing','Easy Layers','Shop Clothing')}${story(11,'Accessories','Finishing Touches','Shop Accessories')}</section>`
+  ${story(402,'Women','Modern Lines','Shop Women')}
+  ${story(36,'Accessories','','Shop Accessories')}
+  ${story(134,'Shoes','','Shop Shoes')}
+  ${story(18,'Men','City Layers','Shop Men')}</section>
+  <section class="arrivals"><div class="bar"><h1>The Edit</h1><a href="#All">View All</a>
+  <button data-move="-1" aria-label="Previous products">‹</button><button data-move="1" aria-label="Next products">›</button></div>
+  <div class="rail">${[145,59,23,2,12,9,18,5,10,14,36,139].map(i=>card(products[i])).join('')}</div></section>
+  <section class="editorial">${story(9,'Tops','Easy Shapes','Shop Tops')}${story(139,'Outerwear','Tailored Layers','Shop Outerwear')}</section>`
 }
-const titles = {Home:'Home',All:'Shop All',New:'New Arrivals',Saved:'Saved Items',Evening:'The Evening Edit',Bags:'Handbags',Women:'Women',Men:'Men',Designers:'Designers',Clothing:'Clothing',Shoes:'Shoes',Accessories:'Accessories',Dresses:'Dresses',Search:'Search'}
+const titles={Home:'Home',All:'Shop All',Discover:'Discover',Saved:'Saved Items',Women:'Women',Men:'Men',Designers:'Designers',Tops:'Tops',Bottoms:'Bottoms',Outerwear:'Outerwear',Knitwear:'Knitwear',Shoes:'Shoes',Accessories:'Accessories',Dresses:'Dresses',Search:'Search'}
 let route, scope
 function listing() {
   scope = products.filter(p => {
     if (route==='Saved') return saved.has(p.id)
-    if (route==='Evening') return [0,1,3,4,8].includes(p.id)
-    if (['Women','Men'].includes(route)) return [route[0],'U'].includes(p.dept)
-    if (route==='Clothing') return ['Clothing','Dresses'].includes(p.cat)
-    return ['New','All','Designers','Search'].includes(route) || route===p.cat
+    if (route==='Tops') return ['Tops','Knitwear'].includes(p.cat)
+    return ['All','Designers','Search','Discover'].includes(route)||route===p.dept||route===p.cat
   })
-  const select = (field,title) => `<select aria-label="${title}" data-field="${field}"><option value="">${title}</option>${[...new Set(scope.flatMap(p=>p[field]))].sort().map(v=>'<option>'+v+'</option>').join('')}</select>`
+  const select = (field,title) => `<select aria-label="${title}" data-field="${field}"><option value="">${title}</option>${[...new Set(scope.flatMap(p=>p[field]))].sort().map(v=>'<option value="'+v+'">'+v+'</option>').join('')}</select>`
   main.innerHTML = `<section class="listing"><h1>${titles[route]}</h1>
     <div class="filters"><input type="search" placeholder="Search this selection" aria-label="Search products">
-    ${select('brand','All designers')}${select('cat','All categories')}${select('sizes','All sizes')}
-    <select id="sort" aria-label="Sort"><option>Featured</option><option>Price low to high</option><option>Price high to low</option></select></div>
+    ${select('brand','All brands')}${select('cat','All categories')}${select('dept','All departments')}
+    <select id="sort" aria-label="Sort"><option>Featured</option><option>Price ↑ by currency</option><option>Price ↓ by currency</option></select></div>
     <div class="summary"><span role="status"></span><button id="reset">Clear filters</button></div><div class="grid"></div></section>`
   const fields = [...document.querySelectorAll('.filters input, .filters select')]
   const state = history.state
@@ -71,15 +63,19 @@ function listing() {
 function results() {
   const filters = [...document.querySelectorAll('.filters input, .filters select')].map(el=>el.value)
   try { history.replaceState({route,filters},'') } catch {}
-  const clean = s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  const clean = s=>s.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   const terms = clean($('.filters input').value.trim()).split(/\s+/)
   const items = scope.filter(p => {
-    const words = clean([p.brand,p.name,p.cat,p.color,p.cat==='Bags'?'handbags':''].join(' '))
-    return terms.every(t=>words.includes(t)) && [...document.querySelectorAll('[data-field]')].every(s=>!s.value || [p[s.dataset.field]].flat().includes(s.value))
+    const words = clean([p.brand,p.name,p.cat,p.color,p.dept,p.cat==='Knitwear'?'tops':''].join(' '))
+    return terms.every(t=>words.includes(t)) && [...document.querySelectorAll('[data-field]')].every(s=>!s.value || clean(p[s.dataset.field])===clean(s.value))
   })
   const order = $('#sort').selectedIndex
-  if(order) items.sort((a,b)=>(a.price-b.price)*(order===1?1:-1))
-  $('[role=status]').textContent = items.length + (items.length===1?' demo sample':' demo samples')
+  if(order){
+    const group=p=>['$','€','£','P'].indexOf(p.price[0])
+    const number=p=>Number(p.price.replace(/[^0-9.]/g,''))
+    items.sort((a,b)=>group(a)-group(b)||(number(a)-number(b))*(order===1?1:-1))
+  }
+  $('[role=status]').textContent = items.length + (items.length===1?' piece':' pieces')
   $('.grid').innerHTML = items.map(card).join('') || `<div class="empty">${route==='Saved'&&!scope.length?'Use the heart to save an item here.':'No matches. Try another search or clear the filters.'} <a href="#All">Shop all</a></div>`
 }
 function show(body) {
@@ -88,15 +84,19 @@ function show(body) {
   modal.scrollTop=0
 }
 function gallery(p) {
+  const views=labels(p)
   let index=0
   const stage=$('.stage'), thumbs=[...document.querySelectorAll('[data-view]')]
   function select(n){
     index=(n+views.length)%views.length
-    $('#image').innerHTML=photo(p,index-1)
+    $('#image').innerHTML=photo(p,index,true)
     $('#image').setAttribute('aria-label','Zoom '+p.color+' '+p.name+', '+views[index]+' view')
     $('#caption').textContent=views[index]+' · '+(index+1)+' of '+views.length
     thumbs.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
     $('#image').setAttribute('aria-pressed','false')
+    const strip=$('.thumbs'), thumb=thumbs[index]
+    if(thumb && strip.scrollWidth>strip.clientWidth) strip.scrollLeft=thumb.offsetLeft-strip.clientWidth/2+thumb.offsetWidth/2
+    if(thumb && strip.scrollHeight>strip.clientHeight) strip.scrollTop=thumb.offsetTop-strip.clientHeight/2+thumb.offsetHeight/2
   }
   thumbs.forEach((button,i)=>button.onclick=()=>select(i))
   $('.previous').onclick=()=>select(index-1)
@@ -132,7 +132,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(e.target===modal || b?.matches('.close')) return modal.close()
   if(!b) return
-  if(b.matches('[data-about]')) show('<section class="about"><h2 id="heading">Project Affiliate</h2><p>These 12 demo samples use generated images and illustrative prices and sizes. The catalog is disconnected. New Arrivals is a sample selection.</p><p>Hearts save items in this browser when storage is available. There are no accounts, purchases or affiliate links.</p></section>')
+  if(b.matches('[data-about]')) show('<section class="about"><h2 id="heading">Project Affiliate</h2><p>This static snapshot contains 727 pieces from the public SPREEAI demo shop on December 19, 2026. The catalog is disconnected from Backroom. Prices and labels reflect the public cards. No live stock or sizing is available.</p><p>Price sorting groups dollars, euros and pounds separately. Price on request appears last. Hearts save items in this browser when storage is available. No accounts, affiliate links or checkout.</p></section>')
   if(b.matches('[data-search]')) {if(route==='Search') $('.filters input').focus({preventScroll:true}); else location.href='./index.html#Search'}
   if(b.matches('.skip')) { main.focus(); main.scrollIntoView() }
   if(b.dataset.move) {
@@ -144,7 +144,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.id) {
     const id=Number(b.dataset.id)
     saved.has(id)?saved.delete(id):saved.add(id)
-    try {localStorage.setItem(key, JSON.stringify([...saved]))} catch {}
+    try {localStorage.setItem(key, JSON.stringify([...saved].map(id=>products[id].slug)))} catch {}
     count()
     document.querySelectorAll('[data-id="'+id+'"]').forEach(el=>{
       el.setAttribute('aria-pressed',saved.has(id))
