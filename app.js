@@ -28,15 +28,15 @@ const edits=[
 ]
 const picks=[145,59,23,2,12,9,18,5,10,14,36,139]
 let slide=0
-const arrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
+const carouselArrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
 const switcher=()=>'<div class="switch" role="group" aria-label="Product photography"><button data-mode="0" aria-pressed="true">Product</button><button data-mode="1" aria-pressed="false">On model</button></div>'
 function look(id){
  const p=products[id]
- return `<a class="look" href="${url(p)}">${photo(p,1,true)}<span class="tag"><span>${p.brand==='Retailer'?p.cat:p.brand}<b>${p.name}</b></span><i>${arrow}</i></span></a>`
+ return `<a class="look" aria-label="View ${p.name}" href="${url(p)}">${photo(p,1,true)}<span class="tag"><span>${p.brand==='Retailer'?p.cat:p.brand}<b>${p.name}</b></span></span></a>`
 }
 // Keep the actual heading intact. Only the decorative layer is mirrored.
 function coverTitle(n){
- const words=[['OF<span class="reverse">F</span>','DUTY'],['AFTER','DARK'],['COLOR','PLA<span>Y</span>']][n]
+ const words=[['OFF','DUTY'],['AFTER','DARK'],['COLOR','PLAY']][n]
  return `<h1><span class="sr">${edits[n].title}</span><span class="coverArt" aria-hidden="true"><span>${words[0]}</span><span>${words[1]}</span></span></h1>`
 }
 function feature(n){
@@ -47,18 +47,18 @@ function feature(n){
  <div class="pitch">
  <div class="eyebrow"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0v32M0 16h32M5 5l22 22M5 27 27 5" stroke-width="4"/></svg> The edit &nbsp; / &nbsp; 0${slide+1}</div>
  ${coverTitle(slide)}<p>${e.line}</p>
- <a class="cta" href="#${e.slug}">Shop the edit ${arrow}</a>
+ <a class="cta" href="#${e.slug}">Shop the edit</a>
  </div>
  ${look(e.ids[1])}</div>`
 }
 function home(){
  main.innerHTML=`<section class="hero tone${slide}" aria-label="Featured edits" aria-roledescription="carousel">
  <div id="feature" aria-live="polite" aria-atomic="true">${feature(slide)}</div>
- <div class="controls"><button aria-label="Previous edit" data-step="-1">${arrow}</button>${edits.map((e,i)=>`<button data-slide="${i}" aria-label="Show ${e.title}" aria-pressed="${i===slide}"><span></span></button>`).join('')}<button aria-label="Next edit" data-step="1">${arrow}</button></div></section>
+ <div class="controls"><button aria-label="Previous edit" data-step="-1">${carouselArrow}</button>${edits.map((e,i)=>`<button data-slide="${i}" aria-label="Show ${e.title}" aria-pressed="${i===slide}"><span></span></button>`).join('')}<button aria-label="Next edit" data-step="1">${carouselArrow}</button></div></section>
  <section class="arrivals"><div class="bar"><h2>In rotation</h2>${switcher()}
- <div class="paging"><button data-move="-1" aria-label="Previous products">${arrow}</button><button data-move="1" aria-label="Next products">${arrow}</button></div></div>
+ <div class="paging"><button data-move="-1" aria-label="Previous products">${carouselArrow}</button><button data-move="1" aria-label="Next products">${carouselArrow}</button></div></div>
  <div class="rail" tabindex="0" role="region" aria-label="Featured products">${picks.map(i=>card(products[i])).join('')}</div></section>
- <section class="editorial" aria-label="Shop departments">${[[94,'Women'],[6,'Men']].map(([i,label])=>`<a href="#${label}">${photo(products[i],1)}<span>Shop ${label} ${arrow}</span></a>`).join('')}</section>`
+ <section class="editorial" aria-label="Shop departments">${[[94,'Women'],[6,'Men']].map(([i,label])=>`<a href="#${label}">${photo(products[i],1)}<span>Shop ${label}</span></a>`).join('')}</section>`
  $('.controls').onkeydown=editKeys
 }
 function editKeys(e){
