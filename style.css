@@ -1368,3 +1368,143 @@ dialog:has(.studio),.studio :is(button,input,select,textarea,summary){font-famil
  .appearance i,.appearance i:after{border:1px solid ButtonText}
  .studioNav [aria-selected=true],.choices [aria-pressed=true]{outline:2px solid Highlight}
 }
+
+/* Atelier: one set of editorial proportions across all product routes. */
+:root{--folio:clamp(16px,3.5vw,78px);--reading:clamp(16px,1.15vw,20px);--label:clamp(14px,1.04vw,18px)}
+.purpose{padding:11px 16px;background:var(--ink);color:var(--canvas);text-align:center;font-size:14px;letter-spacing:.005em;line-height:1.4;text-wrap:balance}
+.purpose span{font-weight:600}
+header .cats a{font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+header .mast .logo{max-width:36vw}
+main .hero .campaign{display:grid;grid-template-columns:42% 32% 26%;height:clamp(510px,48vw,880px);color:var(--ink);background:var(--paper)}
+main .hero .campaign.tone1{color:var(--inverse);background:var(--deep)}
+main .hero .campaign .look:last-child{width:85%;height:74%;align-self:center;justify-self:start}
+main .hero .campaign .look::before{background:linear-gradient(transparent 78%,var(--shadowEdge));z-index:1}
+.hero .look .creditLine{bottom:12px;left:5%;width:90%;color:var(--photoText);text-align:left;line-height:1.6;font-size:14px}
+.hero .captionBlock{inset:auto;position:relative;align-self:center;min-width:0;padding:0 6%;text-align:center}
+.hero .captionBlock h1{font-family:var(--display);font-size:min(10.6vw,198px);font-weight:400;line-height:.92;letter-spacing:-.048em;text-transform:none;margin:1.8vw 0 2.3vw}
+.hero .captionBlock h1 span[aria-hidden]{transform:none}
+.hero .captionBlock h1 em{display:block;font-weight:400;padding-right:.05em}
+.hero .captionBlock .issue,.eyemark{background:none;display:inline-flex;align-items:center;gap:13px;font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.issue b{display:inline-block;width:36px;height:1px;background:currentColor}
+.hero .captionBlock p{max-width:25ch;font-size:clamp(16px,1.26vw,22px);line-height:1.45}
+.hero .storyLink{margin-top:28px;background:var(--ink);color:var(--canvas);min-height:52px;font-size:14px;letter-spacing:.055em}
+.hero .tone1 .storyLink{background:var(--inverse);color:var(--deep)}
+.hero .storyLink:hover{text-decoration:underline;text-underline-offset:4px}
+main .hero .controls{justify-content:center;border-bottom:1px solid var(--line)}
+main .hero .controls button{font-size:15px;min-width:44px}
+main .shelf a{font-size:var(--label)}
+main .shelf{gap:12px}
+main .future{display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch;background:var(--paper);margin:var(--space) var(--folio)}
+.futureCopy{padding:clamp(32px,6vw,124px);align-self:center}
+.futureCopy h2{font-family:var(--display);font-size:clamp(46px,6.4vw,145px);line-height:1.02;font-weight:400;margin:24px 0;letter-spacing:-.05em;text-wrap:balance}
+.futureCopy p{font-size:clamp(17px,1.5vw,25px);line-height:1.48;max-width:37ch}
+.futureCopy small{display:block;font-size:15px;line-height:1.5;color:var(--muted);max-width:46ch}
+.futureBrand{margin:28px 0 18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.futureBrand span{font-size:15px;line-height:1.4;font-weight:600}
+.futureBrand img{width:152px;height:auto;padding:12px;background:var(--photoText)}
+.study{display:block;position:relative;min-height:42vw}
+.study .portrait{position:absolute;inset:0}
+.study .swatchPhoto{position:absolute;left:-6%;bottom:13%;width:36%;background:var(--canvas);padding:6px;box-shadow:0 10px 32px var(--hairline)}
+.swatchPhoto img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.studyLabel{position:absolute;inset:auto 0 0;padding:42px 22px 20px;color:var(--photoText);background:linear-gradient(transparent,var(--shade));font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.study:focus-visible{outline:4px solid var(--ink)}
+main .listing .collectionHead{margin-block:18px 24px}
+main .listing .bar h1,main .bar h2,main .related h2,main .swatchHeading h2{font-family:var(--display);font-weight:400;letter-spacing:-.035em;line-height:1.1;transform:none;text-transform:none;width:auto}
+main .listing .bar h1{font-size:clamp(48px,6.7vw,134px)}
+main .bar h2,main .related h2,main .swatchHeading h2{font-size:clamp(38px,4.5vw,94px)}
+.collectionNote,.listing .retailIntro{font-size:var(--label);line-height:1.5;color:var(--muted);margin:12px 0}
+.collectionNote span{margin-left:.5em}
+main .listing .filters{display:grid;grid-template-columns:minmax(200px,1.45fr) repeat(4,minmax(0,1fr));padding:18px 0;gap:12px}
+main .listing.searchPage .filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+main .listing .filters :is(.query,select){border:1px solid var(--edge);border-radius:5px;background:var(--canvas);min-width:0;font-size:16px;min-height:52px;padding:8px 14px;color:var(--ink)}
+main .listing .query input{font-size:16px;min-height:44px}
+main .listing .filters .query{padding-block:3px}
+main .listing .summary,main .listing .summary button,main .refinements button,main .suggestions button,main .switch button{font-size:15px;min-height:44px}
+main .refinements:empty{display:none}
+main .summary button{color:var(--ink)}
+main :is(.listing,.arrivals,.related,.palette) .grid{row-gap:clamp(30px,3vw,58px)}
+main .product .meta{flex-wrap:wrap;gap:4px 10px}
+main .product .meta b,main .product .meta small,main .product .itemName,main article .atBrand{font-size:var(--reading);line-height:1.4;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+main .product .meta b{letter-spacing:-.015em;font-weight:600}
+main .product .itemName{font-size:var(--label)}
+main article .atBrand{font-size:var(--label);text-decoration:underline;text-underline-offset:4px}
+main .pdp .info h1{font-size:clamp(22px,2vw,38px);line-height:1.18;letter-spacing:-.02em}
+main .pdp .info h1 span{font-family:var(--display);font-size:clamp(38px,4vw,78px);line-height:1.08;font-weight:400;letter-spacing:-.035em;margin-bottom:14px;overflow-wrap:anywhere}
+main .pdp .info :is(.note,.fine,.seller,details p,dl,.unavailable p),.disclosure p{font-size:15px;line-height:1.55}
+main .pdp .info :is(summary,.primary,.save,.copy,.findTerm),main #caption,main .compare{font-size:16px}
+main .pdp .info :is(.findTerm,.primary,.save){min-height:44px}
+main .pdp .info .primary{font-weight:600;letter-spacing:.01em;text-transform:none;min-height:56px}
+main .pdp .info .unavailable{border-left:2px solid var(--ink)}
+main .pdp .info .price{font-size:22px}
+main .empty{font-family:var(--display);font-size:clamp(22px,2vw,38px);line-height:1.35;font-weight:400;background:var(--paper);padding:var(--folio);margin:0}
+main .empty .shelf{padding-inline:4px}
+.studio .dropPreview{border:0;border-radius:6px;min-height:185px;text-align:center;padding:24px;line-height:1.4}
+.studio .choices button,.studio .appearance,.studio .measures{border-radius:10px}
+.studio .choices small{color:var(--muted)}
+.studio .studioNav{gap:2px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:0}
+.studio .studioNav button{border-bottom:3px solid transparent;border-radius:0;box-shadow:none}
+.studio .studioNav button[aria-selected=true]{border-bottom-color:var(--ink)}
+.studio h1{letter-spacing:-.03em;font-size:clamp(32px,3.3vw,52px)}
+@media(max-width:1100px){
+ main .listing .filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ main .filters .query{grid-column:1/-1}
+ .hero .captionBlock .issue{letter-spacing:.1em;gap:9px}
+}
+@media(max-width:760px){
+ header .mast .logo{max-width:46vw}
+ header .cats a{font-size:14px}
+ .purpose{font-size:13px;padding:9px 12px}
+ .purpose span{display:block}
+ main .hero .campaign{height:auto;min-height:0;grid-template-columns:56% 44%;grid-template-rows:clamp(240px,79vw,460px) auto}
+ main .hero .campaign .look,main .hero .campaign .look:last-child{width:100%;height:100%;grid-row:1;grid-column:1}
+ main .hero .campaign .look:last-child{grid-column:2}
+ .hero .look .creditLine{font-size:12px;bottom:7px}
+ .hero .captionBlock{grid-column:1/-1;grid-row:2;padding:19px 12px 24px}
+ .hero .captionBlock h1{font-size:clamp(54px,16.5vw,94px);margin:5px auto 12px;line-height:1.04}
+ .hero .captionBlock h1 em{display:inline}
+ .hero .captionBlock p{font-size:16px;max-width:32ch}
+ .hero .storyLink{margin-top:15px;min-height:46px}
+ main .hero .controls{grid-template-columns:44px repeat(3,minmax(0,1fr)) 44px;gap:0;padding:0}
+ main .hero .controls button{font-size:clamp(12px,3.55vw,15px);padding:0;letter-spacing:0}
+ main .future{display:flex;flex-direction:column;margin:34px 0}
+ .futureCopy{padding:32px 20px}
+ .futureCopy h2{margin:14px 0}
+ .futureBrand{gap:10px}
+ .study{min-height:110vw}
+ .study .swatchPhoto{left:5%;bottom:17%}
+ main .listing .filters,main .listing.searchPage .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ main .listing .filters select{padding-inline:6px;font-size:16px}
+ main .listing .filters select[data-field=dept]{grid-column:1/-1}
+ main .listing .filters #sort{grid-column:1/-1}
+ main .listing .collectionHead{margin-block:8px 10px}
+ main .collectionNote span{display:block;margin:0}
+ main .listing .summary,main .listing .summary button{font-size:14px;gap:2px 8px}
+ main .product .meta{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+ main .product .meta small{text-align:left}
+ main .product .meta b,main .product .meta small{font-size:15px}
+ main .product .itemName,main article .atBrand{font-size:14px}
+ main :is(.listing,.related,.arrivals,.palette) article .meta{margin:10px 1px 4px}
+ main :is(.listing,.related,.arrivals,.palette) article .itemName{padding-inline:1px}
+ main .switch button{padding-inline:12px;font-size:14px}
+ main .pdp .info h1 span{font-size:38px}
+ .studio .studioNav button{font-size:13px;overflow-wrap:normal;white-space:normal}
+ .studio .choices button{min-height:68px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .captionBlock h1{animation:folioEnter .54s var(--ease)}
+ @keyframes folioEnter{from{transform:translateY(12px);opacity:.45}}
+}
+/* Retain native selection, including the forced-colors menu indicator. */
+@media (forced-colors:none) {
+ main .listing .filters select{
+  -webkit-appearance:none;appearance:none;height:52px;padding-right:26px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 15px center,right 10px center;background-repeat:no-repeat;background-size:5px 5px;
+ }
+}
+@media(max-width:760px){
+ .hero .captionBlock h1 em{margin-left:.1em}
+ main .listing{padding-top:14px}
+ main .listing .filters{padding-block:12px}
+}
+.arrivals .photoNote{font-size:var(--label);color:var(--muted);margin:0 0 18px;line-height:1.45}
