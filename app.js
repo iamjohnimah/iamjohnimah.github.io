@@ -105,12 +105,6 @@ function keepLook(a,b){
  return storeLooks([pair,...prior])?'Look saved in this browser.':'Browser storage unavailable. Look not saved.'
 }
 const lineArt=paths=>`<svg aria-hidden="true" viewBox="0 0 24 24">${paths}</svg>`
-const symbols=[
- '<circle cx="12" cy="7" r="4"/><path d="M4 21c0-10 16-10 16 0"/>',
- '<path d="M3 12a9 9 0 1 0 2-6L3 8m0-5v5h5m4-1v6l4 2"/>',
- '<path d="M5 3h14v18l-7-5-7 5z"/>',
- '<path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/>'
-]
 const sections=['Profile','Activity','Saved looks','Account']
 function appearance(){
  const on=document.documentElement.dataset.theme==='dark'
@@ -119,66 +113,104 @@ function appearance(){
  <span>Light mode</span><i aria-hidden="true"></i><span>Dark mode</span></button>
  <small role="status" id="appearanceNote">Applies across this site in this browser.</small></div>`
 }
-function previewChoices(){
- return `<div class="choices"><button data-preview="photo"><b>Your photo</b><small>Photo upload preview</small></button>
- <button data-preview="twin"><b>Use a Twin</b><small>Model selection preview</small></button></div>`
-}
-function openPreview(mode){
- const data={
-  photo:['Your photo','Photo uploads and virtual try-on are unavailable. No photo is collected.'],
-  twin:['Use a Twin','Model selection and virtual try-on are unavailable. No Twin has been created.'],
-  measures:['Measurements','Height, chest, waist and hip measurements would inform size guidance. No measurements are collected or stored.']
- }[mode]
- show(`<div class="previewSheet"><div class="blankStage" aria-hidden="true"><span>Preview</span></div>
- <div class="previewCopy"><p class="kicker">Fitting room · Coming soon</p><h2 id="heading">${data[0]}</h2><p>${data[1]}</p>
- ${mode==='measures'?'':previewChoices()}<button class="primary closePreview">Back to profile</button></div></div>`)
- modal.querySelector('.closePreview').onclick=()=>modal.close()
- modal.querySelectorAll('[data-preview]').forEach(b=>{
-  b.setAttribute('aria-pressed',String(mode===b.dataset.preview))
-  b.onclick=()=>{if(mode!==b.dataset.preview)openPreview(b.dataset.preview)}
- })
-}
 function miniPiece(slug){
  const p=bySlug.get(slug)
  return `<a class="miniPiece" href="${url(p)}">${photo(p)}<span><b>${p.brand==='Retailer'?p.cat:p.brand}</b>${p.name}<small>${price(p)}</small></span></a>`
 }
+const camera=lineArt('<path d="M3 6h4l2-3h6l2 3h4v15H3Z"/><circle cx="12" cy="13" r="4"/>')
+const twins=lineArt('<circle cx="9" cy="8" r="4"/><path d="M2 21c0-10 14-10 14 0M16 4a4 4 0 0 1 0 8m2 3q4 1 4 6"/>')
+const shopPath=hash=>(main.hasAttribute('data-item')?'./index.html':'')+'#'+hash
+const emptyState=(title,note,action='')=>`<div class="guestEmpty"><h2>${title}</h2><p>${note}</p>${action}</div>`
+function profile(twin){
+ const option=(id,icon,name,note)=>`<button data-preview="${id}" aria-pressed="${twin===(id==='twin')}">${icon}<span>${name}<small>${note}</small></span></button>`
+ const preview=(name,fields)=>`<details><summary>${name}</summary><p>${fields} · Preview only</p></details>`
+ return `<div class="choices">${option('photo',camera,'Add your photo','See the collection on you')}${option('twin',twins,'Use a Twin','Try pieces on a model')}</div>`+
+ (twin?`<h2>Choose your Twin.</h2><p>Model selection and virtual try-on are coming soon.</p>
+ <div class="guestPills"><button disabled>Filters</button><button disabled>Imperial</button><button disabled>Metric</button></div>
+ ${emptyState('Twin preview','No models are available.')}<p class="pageCount">1 / 1</p>`:
+ `<div class="profileGrid"><div class="photoPane"><h2>Your photo.</h2>
+ <p>Choose a clear, full-body photo from your phone or computer.</p>
+ <div class="dropPreview">${camera}Choose your photo<small>Coming soon · Upload unavailable</small></div></div>
+ <div class="measures"><h2>Your measurements.</h2><p>Preview only. No measurements are collected.</p>
+ ${preview('Height, weight &amp; body type','Height, weight and body type')}
+ <div class="shoeRow">Usual shoe size <small>Optional</small></div><p>For footwear size guidance.</p>
+ <div class="shoeFields"><span>Size system<span>Select system</span></span><span>Size<span>Select size</span></span></div>
+ ${preview('Body measurements &amp; preferred fit','Chest, waist, hips and fit preference')}</div></div>`)
+}
 function activity(){
  let items=[]
  try{items=JSON.parse(sessionStorage.getItem('pa:recent')||'[]').filter(s=>bySlug.has(s)).slice(0,5)}catch{}
- return `<p>Recently viewed in this tab. Up to five pieces appear here when session storage is available.</p>
- ${items.length?items.map(miniPiece).join('')+'<button data-clear class="textLink">Clear activity</button>':'<a class="primary" href="#All">Browse the collection</a>'}`
+ const n=items.length
+ return `<div class="discoveries">${n}<small>discoveries</small></div><p class="overline">Your activity</p>
+ <h2>Your recent looks.</h2><p>Recently viewed pieces in this tab.</p>
+ <div class="guestPills"><span>All activity &nbsp;${n}</span>${['Try-ons','Sizing','Comparisons'].map(s=>'<button disabled>'+s+' &nbsp;0</button>').join('')}</div>
+ <p class="momentCount">${n} moment${n===1?'':'s'} · Most recent first</p>
+ ${n?items.map(miniPiece).join('')+'<button data-clear class="textLink">Clear activity</button>':emptyState('Start with a piece.','Open a product to see it here.',`<a href="${shopPath('All')}">Browse the collection</a>`)}
+ <small>Up to five pieces stay in this tab. Try-ons, sizing and comparisons are previews.</small>`
 }
 function savedLooks(){
  const rows=looks()
- return `<p>Pairs you save at the style desk stay in this browser.</p>
- ${rows.map(([a,b],i)=>`<div class="lookRow">${miniPiece(a)}${miniPiece(b)}<button data-remove="${i}" data-first="${a}" data-second="${b}" aria-label="Remove look ${i+1}" class="textLink">Remove</button></div>`).join('')}
- <a href="${prefs.modules.includes('desk')?'#StyleDesk':'#All'}" data-desk-link class="primary">${rows.length?'Build another look':'Build your first look'}</a>`
+ const link=`<a href="${shopPath(prefs.modules.includes('desk')?'StyleDesk':'All')}" data-desk-link>${rows.length?'Build another look':'Build your first look'}</a>`
+ return `<p class="overline">Project Affiliate / The creative director’s edit</p><h2>Looks worth keeping.</h2>
+ ${rows.length?'<p>Saved in this browser.</p>'+rows.map(([a,b],i)=>`<div class="lookRow">${miniPiece(a)}${miniPiece(b)}<button data-remove="${i}" data-first="${a}" data-second="${b}" aria-label="Remove look ${i+1}" class="textLink">Remove</button></div>`).join('')+link:
+ emptyState('Your saved looks start here.','Build an outfit and save it to find it in this browser.',link)}
+ <div><a href="${shopPath('Saved')}">Saved items (${saved.size})</a></div>`
 }
-function account(){
- main.innerHTML=`<section class="studio"><div class="studioHead"><div><p class="kicker">Guest · Account preview</p><h1>My account</h1></div>
- <a href="#Saved">${heart} Saved items (${saved.size})</a></div>
- <div class="studioBody"><div><nav aria-label="Profile sections" class="studioNav">${sections.map((s,i)=>`<button data-section="${i}" aria-controls="studioPanel" aria-pressed="${i===0}">${lineArt(symbols[i])}${s}</button>`).join('')}</nav>
- <a href="#All" class="textLink returnShop">Continue shopping</a></div>
- <section id="studioPanel" aria-labelledby="sectionTitle"></section></div></section>`
- const panel=$('#studioPanel')
- function select(i,focus=false){
-  document.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.section)===i)))
-  const contents=[
-   ()=>`<p>Preview your fitting room. Coming soon — photo, Twin and sizing tools.</p>
-    ${previewChoices()}<button data-preview="measures" class="measureRow"><b>Measurements</b><span>View preview</span></button>`,
-   activity,savedLooks,
-   ()=>'<p>Shopping as a guest. Sign-in, account creation and syncing across devices are coming soon.</p><a href="#Saved" class="textLink">Open saved items</a>'
-  ]
-  panel.innerHTML=`<h2 id="sectionTitle" tabindex="-1">${sections[i]}</h2>${contents[i]()}<p class="fine" role="status" id="panelNote"></p>${i===0||i===3?appearance():''}`
-  if(focus)$('#sectionTitle').focus()
+// Inert shapes only. Never create an editable, autofillable or submittable field.
+function identity(view){
+ const [title,action,fields]={
+  signin:['Welcome back.','Sign in',['Email','Password']],
+  create:['Create your account.','Create account',['Email','Password']],
+  reset:['Reset your password.','Send reset instructions',['Email']],
+  confirm:['Confirm your account.','Confirm account',['Email','Confirmation code']]
+ }[view]
+ const link=(key,text)=>`<button data-auth="${key}">${text}</button>`
+ return `<div class="identity"><div><p class="overline">Project Affiliate account</p><h2 tabindex="-1" id="authTitle">${title}</h2>
+ <p>Explore as a guest. Your saved items and looks stay in this browser.</p>
+ <small>Preview only · Sign-in is unavailable. No credentials are collected.</small>
+ ${fields.map(f=>`<div class="mockField">${f}<span aria-hidden="true"></span></div>`).join('')}
+ ${view==='create'?'<p>□ &nbsp; Account agreement · Preview only</p>':''}
+ <button class="mockSubmit" disabled>${action}</button>
+ <div class="authLinks">${view==='signin'?link('create','Create an account')+link('reset','Forgot password?')+link('confirm','Already have a confirmation code?'):link('signin','Back to sign in')}</div></div>
+ <div>${appearance()}<a href="${shopPath('Saved')}">Saved items (${saved.size})</a></div></div>`
+}
+function account(start=0){
+ show(`<section class="studio"><div class="studioHead"><p class="overline">Your profile</p><h1 id="heading">Make the collection yours.</h1>
+ <p>Explore as a guest. Saved looks stay in this browser. Sign-in is a preview.</p></div>
+ <div role="tablist" aria-label="Profile sections" class="studioNav">${sections.map((s,i)=>`<button role="tab" id="profileTab${i}" data-section="${i}" aria-controls="studioPanel">${s}</button>`).join('')}</div>
+ <section id="studioPanel" tabindex="0" role="tabpanel"></section></section>`)
+ const panel=$('#studioPanel'),studio=$('.studio')
+ function select(i,focus=false,view='signin'){
+  sections.forEach((_,j)=>{
+   const b=$('#profileTab'+j)
+   b.setAttribute('aria-selected',String(j===i))
+   b.tabIndex=j===i?0:-1
+  })
+  panel.setAttribute('aria-labelledby','profileTab'+i)
+  panel.innerHTML=[()=>profile(view==='twin'),activity,savedLooks,()=>identity(view)][i]()+'<p role="status" id="panelNote"></p>'
+  if(focus)$('#profileTab'+i).focus()
  }
- select(route==='Account/looks'?2:0)
- $('.studio').onclick=e=>{
+ select(start,true)
+ studio.onkeydown=e=>{
+  if(e.target.dataset.section===undefined)return
+  const i=Number(e.target.dataset.section)
+  const next={Home:0,End:3,ArrowLeft:(i+3)%4,ArrowRight:(i+1)%4}[e.key]
+  if(Number.isInteger(next)){e.preventDefault();select(next,true)}
+ }
+ studio.onclick=e=>{
   const btn=e.target.closest('button')
-  if(!btn)return
+  if(!btn){
+   const a=e.target.closest('a')
+   if(a&&!modified(e)){
+    modal.close()
+    if(a.hash===location.hash&&a.hash==='#StyleDesk')$('.desk').scrollIntoView()
+   }
+   return
+  }
   const d=btn.dataset
   if(d.section!==undefined)select(Number(d.section),true)
-  if(d.preview)openPreview(d.preview)
+  if(d.preview){select(0,false,d.preview);$('[data-preview="'+d.preview+'"]').focus()}
+  if(d.auth){select(3,false,d.auth);$('#authTitle').focus()}
   if(d.appearance!==undefined){
    const stored=window.paAppearance.change()
    $('#appearanceNote').textContent=stored?'Saved in this browser.':'Storage unavailable. Applies to this page only.'
@@ -192,6 +224,14 @@ function account(){
    else $('#panelNote').textContent='Unable to remove this look.'
   }
  }
+}
+function modified(e){return e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button>0}
+function openAccountLink(e){
+ const href=e.target.closest('a')?.getAttribute?.('href')
+ if(!/^(?:\.\/index\.html)?#Account(?:\/looks)?$/.test(href)||modified(e))return false
+ e.preventDefault()
+ account(href.endsWith('/looks')?2:0)
+ return true
 }
 
 // Presentation modules ship locally. No remote media, forms or network lookups.
@@ -217,14 +257,13 @@ function filmBlock(){
  const f=prefs.film
  return `<section class="film" aria-labelledby="filmTitle">
  <div class="cinema">
- <video controls muted playsinline preload="none" poster="./media/${f.poster}" aria-label="Silent fashion film" aria-describedby="filmNote">
+ <video autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="metadata" poster="./media/${f.poster}" aria-label="Silent fashion film" aria-describedby="filmNote">
  <source media="(max-width: 760px)" src="./media/${f.mobile}" type="video/mp4">
  <source src="./media/${f.clip}" type="video/mp4"></video>
  <img class="still" hidden loading="lazy" src="./media/${f.poster}" alt="${prefs.filmNote}">
  </div>
  <div class="filmCaption"><p class="kicker">Fashion film</p><h2 id="filmTitle">${f.title}</h2>
  <p id="filmNote">${prefs.filmNote}</p>
- <button class="filmPlay" type="button">Play film</button>
  <p class="fine">${prefs.credit}</p>
  <p class="fine filmStatus" role="status"></p></div></section>`
 }
@@ -233,34 +272,16 @@ function wireFilm(){
  const video=$('.cinema video')
  if(!video?.addEventListener)return
  const still=$('.still'),status=$('.filmStatus')
- const play=$('.filmPlay'),motion=matchMedia('(prefers-reduced-motion: reduce)')
  function fallback(){
   video.hidden=true
-  play.hidden=true
   still.hidden=false
   status.textContent='Video unavailable. Showing the still frame.'
  }
- function sync(){play.textContent=video.paused?(video.ended?'Replay film':'Play film'):'Pause film'}
- function stop(){if(!video.paused)video.pause()}
- function visibility(){if(document.hidden)stop()}
  video.muted=true
- play.onclick=async()=>{
-  if(!video.paused)return stop()
-  try{await video.play()}catch{if(video.error)fallback();else sync()}
- }
- for(const event of ['play','pause','ended'])video.addEventListener(event,sync)
  video.addEventListener('error',fallback)
  video.querySelector('source:last-of-type').addEventListener('error',fallback)
  if(video.error||!video.canPlayType?.('video/mp4')&&typeof video.canPlayType==='function')fallback()
- // No autoplay in either mode. A new motion preference pauses playback.
- motion.addEventListener?.('change',stop)
- document.addEventListener('visibilitychange',visibility)
- releaseFilm=()=>{
-  stop()
-  motion.removeEventListener?.('change',stop)
-  document.removeEventListener('visibilitychange',visibility)
-  releaseFilm=()=>{}
- }
+ releaseFilm=()=>{video.pause();releaseFilm=()=>{}}
 }
 function renderHomeModules(blocks){
  const departmentsRail=`<nav class="shelf" aria-label="Shop by category">${prefs.categories.map(slug=>{
@@ -523,6 +544,15 @@ function showMore(){
   first.focus({preventScroll:true})
   first.scrollIntoView({block:'nearest'})
 }
+modal.onclose=()=>{
+ if(modal.open)return
+ modal.innerHTML=''
+ if(!main.hasAttribute('data-item')&&/^#Account(?:\/looks)?$/.test(location.hash)){
+  history.replaceState(history.state,'','#Home')
+  document.title=titles.Home+' | Project Affiliate'
+  document.querySelectorAll('header a').forEach(a=>a.setAttribute('aria-current',a.hash==='#Home'?'page':'false'))
+ }
+}
 function show(body) {
   modal.innerHTML='<button aria-label="Close" class="close">×</button>'+body
   if(!modal.open)modal.showModal()
@@ -614,6 +644,7 @@ function count(){
   $('#saved').innerHTML=heart+'<span>Saved</span>'+(saved.size?' ('+saved.size+')':'') }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
+  if(!b && openAccountLink(e))return
   if(!b && e.target.closest('a[href="#Home"]') && route==='Home' && !e.metaKey && !e.ctrlKey){
     window.scrollTo(0,0)
     $('.logo').focus({preventScroll:true})
@@ -699,7 +730,13 @@ function render(event){
   document.title=titles[route]+' | Project Affiliate'
   document.querySelectorAll('header a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+route?'page':'false'))
   if(route==='Home'||route==='StyleDesk')home()
-  else if(route==='Account'||route==='Account/looks')account()
+  else if(route==='Account'||route==='Account/looks'){
+    const start=route==='Account/looks'?2:0
+    route='Home'
+    home()
+    account(start)
+    return
+  }
   else listing()
   if(main.dataset.mode==='1')setMode(1)
   if(route==='StyleDesk'&&$('.desk')){
