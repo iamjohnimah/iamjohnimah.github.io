@@ -1,5 +1,5 @@
 'use strict'
-const editorial={"edits":[{"slug":"OffDuty","title":"Off Duty","line":"Outerwear, hoodies and relaxed fits.","pieces":["gold-rush-puffer-black","accolade-hoodie-espresso","dsyf-wide-leg-sweatpant","shearling-biker-vest","ma-1-bomber-jacket","garment-dyed-chore-jacket-in-denim","midweight-puffer","bex-super-stretch-high-rise-wide-leg-jeans","the-renew-long-parka-black","barney-cotton-quarter-zip-sweater","the-baggy-jean","cashmere-boyfriend-sweater","cropped-accolade-crewneck-paradise-pink","demo-site-denim-stitch-baggy-jeans-dark-blue","outreach065","v-layered-tank-moss-lemon"]},{"slug":"AfterDark","title":"After Dark","line":"Evening dresses and finishing touches.","pieces":["faux-leather-granada-dress","zoah-velvet-dress","eggplant-rhinestone-neckline-satin-midi-dress","lace-pleated-long-sleeve-midi","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","miss-z-lace-sling-100mm-slingback-pumps","beaux-tiered-mini-dress","crepe-mini-dress-demosite","lydfrance-sandro-mini-mambo-suede-bag","ysl-dove-earrings-ceramic-resin","toryburch-mirror-embellished-cotton-dress","proenzaschouler-nilo-textured-jacquard-dress","roanne-panelled-knit-maxi-dress-demosite","esperanza-dress-black","cecilia-pump","viscose-crepe-jersey-one-shoulder-dress"]},{"slug":"ColorPlay","title":"Color Play","line":"Bold color, from knits to dresses.","pieces":["deimos-top-pepper-demosite","cropped-accolade-crewneck-paradise-pink","infinity-skirt-pepper-demosite","v-layered-tank-moss-lemon","denim-jacket-demo-site","goddess-ribbed-first-pick-bra-tank-azure-blue-white","form-cami-ruby-terracotta","jinori-crystal-dress","liberowe-fringed-tweed-jacket","aubergine-pleated-charmeuse-tiered-gown-with-ruffle-straps","wool-cashmere-cable-knit-mini-dress-demosite","patterned-pleated-dress","ombre-feather-embroidered-silk-chiffon-gown","maricela-dress","odlr-beaded-floral-embroidered-pencil-dress-ivr","jillian-silk-dress"]}],"picks":["cashmere-boyfriend-sweater","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","dsyf-wide-leg-sweatpant","faux-leather-granada-dress","garment-dyed-chore-jacket-in-denim","ysl-dove-earrings-ceramic-resin","arcadia-zip-high-top-booties","astrielle-button-front-oversized-shirt","quilted-city-jacket","ma-1-bomber-jacket","the-flare-jean-in-super-stretch-denim","lydfrance-sandro-mini-mambo-suede-bag"],"departments":["cashmere-boyfriend-sweater","shearling-biker-vest"],"windows":{"dsyf-wide-leg-sweatpant":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/dfyf-wide-leg-sweatpant-fgdsyf-flc006u-black"],"yusra-earring-mother-of-pearl":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/yusra-earring-mother-of-pearl"],"womens-tricot-slim-track-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-womens-slim-track-jacket-rw01222-black"],"the-caldera-clutch-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/the-caldera-clutch-faded-python"],"veronica-sandal-chianti":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/veronica-sandal-chianti"],"caterina-boot-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/caterina-boot-faded-python"],"maren-knit-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/maren-dress-off-white"],"evelis-earring-antique-silver":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/evelis-earring-antique-silver"],"ripstop-moto-half-zip-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-moto-half-zip-jacket-rw01628-black"],"mahina-sandal-saddle":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/mahina-sandal-saddle"],"claire-sandal-multi":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/claire-sandal-multi"],"solana-earring-brushed-brass":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/solana-earring-brushed-brass"],"varsha-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/mini-dresses/products/varsha-dress-off-white"],"chii-gown-black":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/chii-dress-black"]},"presentation":{"placements":["home","listing"],"modules":["departmentsRail","future","rotation","departments","film","advertisement","desk","palette"],"film":{"title":"In the light","clip":"light.mp4","mobile":"light-small.mp4","poster":"light.jpg"},"categories":["chii-gown-black","astrielle-button-front-oversized-shirt","the-flare-jean-in-super-stretch-denim","barney-cotton-quarter-zip-sweater","ripstop-moto-half-zip-jacket","veronica-sandal-chianti","the-caldera-clutch-faded-python"],"filmNote":"Sunlight through blinds falls across a model wearing red sunglasses.","railTitle":"In rotation","crops":{"chii-gown-black":[4,50,15],"astrielle-button-front-oversized-shirt":[1,50,17],"the-flare-jean-in-super-stretch-denim":[4,50,55],"barney-cotton-quarter-zip-sweater":[1,50,18],"ripstop-moto-half-zip-jacket":[3,50,15],"veronica-sandal-chianti":[0,50,65],"the-caldera-clutch-faded-python":[2,50,50],"gold-rush-puffer-black":[1,50,0],"accolade-hoodie-espresso":[1,50,0],"faux-leather-granada-dress":[1,50,2],"zoah-velvet-dress":[1,50,0],"deimos-top-pepper-demosite":[1,50,4],"cropped-accolade-crewneck-paradise-pink":[4,50,15],"cashmere-boyfriend-sweater":[1,50,8],"shearling-biker-vest":[2,50,20]},"studio":{"title":"See it on you.","portrait":"cashmere-boyfriend-sweater","note":"We plan to let you upload a photo or choose a digital twin. SPREEAI would help detect your size and show how garments could look on you."},"credit":"MART PRODUCTION / Pexels"}};
+const editorial={"edits":[{"slug":"OffDuty","title":"Off Duty","line":"Outerwear, hoodies and relaxed fits.","pieces":["gold-rush-puffer-black","accolade-hoodie-espresso","dsyf-wide-leg-sweatpant","shearling-biker-vest","ma-1-bomber-jacket","garment-dyed-chore-jacket-in-denim","midweight-puffer","bex-super-stretch-high-rise-wide-leg-jeans","the-renew-long-parka-black","barney-cotton-quarter-zip-sweater","the-baggy-jean","cashmere-boyfriend-sweater","cropped-accolade-crewneck-paradise-pink","demo-site-denim-stitch-baggy-jeans-dark-blue","outreach065","v-layered-tank-moss-lemon"]},{"slug":"AfterDark","title":"After Dark","line":"Evening dresses and finishing touches.","pieces":["faux-leather-granada-dress","zoah-velvet-dress","eggplant-rhinestone-neckline-satin-midi-dress","lace-pleated-long-sleeve-midi","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","miss-z-lace-sling-100mm-slingback-pumps","beaux-tiered-mini-dress","crepe-mini-dress-demosite","lydfrance-sandro-mini-mambo-suede-bag","ysl-dove-earrings-ceramic-resin","toryburch-mirror-embellished-cotton-dress","proenzaschouler-nilo-textured-jacquard-dress","roanne-panelled-knit-maxi-dress-demosite","esperanza-dress-black","cecilia-pump","viscose-crepe-jersey-one-shoulder-dress"]},{"slug":"ColorPlay","title":"Color Play","line":"Bold color, from knits to dresses.","pieces":["deimos-top-pepper-demosite","cropped-accolade-crewneck-paradise-pink","infinity-skirt-pepper-demosite","v-layered-tank-moss-lemon","denim-jacket-demo-site","goddess-ribbed-first-pick-bra-tank-azure-blue-white","form-cami-ruby-terracotta","jinori-crystal-dress","liberowe-fringed-tweed-jacket","aubergine-pleated-charmeuse-tiered-gown-with-ruffle-straps","wool-cashmere-cable-knit-mini-dress-demosite","patterned-pleated-dress","ombre-feather-embroidered-silk-chiffon-gown","maricela-dress","odlr-beaded-floral-embroidered-pencil-dress-ivr","jillian-silk-dress"]}],"picks":["cashmere-boyfriend-sweater","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","dsyf-wide-leg-sweatpant","faux-leather-granada-dress","garment-dyed-chore-jacket-in-denim","ysl-dove-earrings-ceramic-resin","arcadia-zip-high-top-booties","astrielle-button-front-oversized-shirt","quilted-city-jacket","ma-1-bomber-jacket","the-flare-jean-in-super-stretch-denim","lydfrance-sandro-mini-mambo-suede-bag"],"departments":["cashmere-boyfriend-sweater","shearling-biker-vest"],"windows":{"dsyf-wide-leg-sweatpant":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/dfyf-wide-leg-sweatpant-fgdsyf-flc006u-black"],"yusra-earring-mother-of-pearl":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/yusra-earring-mother-of-pearl"],"womens-tricot-slim-track-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-womens-slim-track-jacket-rw01222-black"],"the-caldera-clutch-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/the-caldera-clutch-faded-python"],"veronica-sandal-chianti":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/veronica-sandal-chianti"],"caterina-boot-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/caterina-boot-faded-python"],"maren-knit-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/maren-dress-off-white"],"evelis-earring-antique-silver":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/evelis-earring-antique-silver"],"ripstop-moto-half-zip-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-moto-half-zip-jacket-rw01628-black"],"mahina-sandal-saddle":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/mahina-sandal-saddle"],"claire-sandal-multi":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/claire-sandal-multi"],"solana-earring-brushed-brass":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/solana-earring-brushed-brass"],"varsha-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/mini-dresses/products/varsha-dress-off-white"],"chii-gown-black":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/chii-dress-black"]},"presentation":{"placements":["home","listing"],"modules":["departmentsRail","future","rotation","departments","film","advertisement","desk","palette"],"film":{"title":"In the light","clip":"light.mp4","mobile":"light-small.mp4","poster":"light.jpg"},"categories":["chii-gown-black","astrielle-button-front-oversized-shirt","the-flare-jean-in-super-stretch-denim","barney-cotton-quarter-zip-sweater","ripstop-moto-half-zip-jacket","veronica-sandal-chianti","the-caldera-clutch-faded-python"],"filmNote":"Sunlight through blinds falls across a model wearing red sunglasses.","railTitle":"In rotation","crops":{"chii-gown-black":[4,50,15],"astrielle-button-front-oversized-shirt":[1,50,17],"the-flare-jean-in-super-stretch-denim":[4,50,55],"barney-cotton-quarter-zip-sweater":[1,50,18],"ripstop-moto-half-zip-jacket":[3,50,15],"veronica-sandal-chianti":[0,50,65],"the-caldera-clutch-faded-python":[2,50,50],"gold-rush-puffer-black":[1,50,0],"accolade-hoodie-espresso":[1,50,0],"faux-leather-granada-dress":[1,50,2],"zoah-velvet-dress":[1,50,0],"deimos-top-pepper-demosite":[1,50,4],"cropped-accolade-crewneck-paradise-pink":[4,50,15],"cashmere-boyfriend-sweater":[1,50,8],"shearling-biker-vest":[2,50,20]},"studio":{"title":"See it on you.","portrait":"cashmere-boyfriend-sweater","note":"We plan to let you upload a photo or choose a digital twin. SPREEAI would help detect your size and show how garments could look on you."},"editDelay":8000,"arrival":{"portrait":"faux-leather-granada-dress","clip":{"credit":"Project Affiliate · supplied original","sha256":"1ba63ce824420e1f3069c03f367c5b5b29de837245a42b304c76425a3a4b8c5e"}},"credit":"MART PRODUCTION / Pexels"}};
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 6-1 12 6 18-1 26 5 21 12Z"/></svg>'
 const price=p=>p.price
 const url=p=>'./'+p.slug+'.html'
@@ -28,7 +28,7 @@ function desk(anchor){
  let i=0,j=0
  const panel=$('.desk')
  panel.innerHTML=`<div class="intro"><span>Style desk</span><h2>${anchor?'Pair it with':'Mix &amp; match'}</h2><p>${anchor?'Try a different pairing from the same department.':'Switch one piece at a time. Tap a heart to keep your picks.'}</p>
- <div class="mixControls">${anchor?'':'<button data-swap="0">Switch '+seed.cat.toLowerCase()+'</button>'}<button data-swap="1">Switch ${right[0].cat.toLowerCase()}</button></div><div class="lookActions"><button data-keep>Save look</button><a href="${anchor?'./index.html':''}#Account/looks">Saved looks</a></div></div>
+ <div class="mixControls">${anchor?'':'<button data-swap="0">Switch '+seed.cat.toLowerCase()+'</button>'}<button data-swap="1">Switch ${right[0].cat.toLowerCase()}</button></div>${anchor?`<div class="lookActions"><button data-keep>Save look</button><a href="${anchor?'./index.html':''}#Account/looks">Saved looks</a></div>`:''}</div>
  <div class="pair"><div class="firstPiece"></div><div class="lastPiece"></div></div><span class="sr pairStatus" aria-live="polite"></span>`
  function paint(side){
   const p=side?right[j]:left[i]
@@ -39,6 +39,7 @@ function desk(anchor){
   const b=e.target.closest('[data-swap],[data-keep]')
   if(!b)return
   if(b.dataset.keep!==undefined){
+   if(!anchor)return
    feedback(keepLook(left[i],right[j]))
    return
   }
@@ -157,10 +158,10 @@ function activity(){
 }
 function savedLooks(){
  const rows=looks()
- const link=`<a href="${shopPath(prefs.modules.includes('desk')?'StyleDesk':'All')}" data-desk-link>${rows.length?'Build another look':'Build your first look'}</a>`
+ const link=`<a href="${shopPath(prefs.modules.includes('desk')?'StyleDesk':'All')}" data-desk-link>Explore pairings</a>`
  return `<p class="overline">Project Affiliate / The creative director’s edit</p><h2>Looks worth keeping.</h2>
  ${rows.length?'<p>Saved in this browser.</p>'+rows.map(([a,b],i)=>`<div class="lookRow">${miniPiece(a)}${miniPiece(b)}<button data-remove="${i}" data-first="${a}" data-second="${b}" aria-label="Remove look ${i+1}" class="textLink">Remove</button></div>`).join('')+link:
- emptyState('Your saved looks start here.','Build an outfit and save it to find it in this browser.',link)}
+ emptyState('No saved looks yet.','Use the hearts to save individual pieces. Save a pairing from a product page.',link)}
  <div><a href="${shopPath('Saved')}">Saved items (${saved.size})</a></div>`
 }
 // Inert shapes only. Never create an editable, autofillable or submittable field.
@@ -258,7 +259,7 @@ function linked(p){
  return !!row?.[3]&&validWindow(row,todayKey)&&validWindow(row)
 }
 function ad(where){
- return prefs.placements.includes(where)?'<aside class="adSlot" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Placeholder · No ad served</small></aside>':''
+ return prefs.placements.includes(where)?'<aside class="adSlot" aria-label="Advertisement placeholder"><span>Advertisement</span><small>Placeholder · No ad served</small><div class="slotFrame" aria-hidden="true"><img src="./media/editorial.jpg" alt="" loading="lazy" width="848" height="480"></div></aside>':''
 }
 function brandList(selection){
  const names=[...new Set(selection.map(p=>p.brand).filter(b=>b!=='Retailer'))].sort()
@@ -283,13 +284,15 @@ function wireFilm(){
  const video=$('.cinema video')
  if(!video?.addEventListener)return
  const still=$('.still'),status=$('.filmStatus')
- let failed=false
+ let attempt=0,failed=false
  function fallback(){
   failed=true
+  video.autoplay=false
   video.hidden=true
   still.hidden=false
   status.textContent='Video unavailable. Showing the still frame.'
  }
+ video.controls=false
  video.muted=true
  video.addEventListener('error',fallback)
  video.querySelector('source:last-of-type').addEventListener('error',fallback)
@@ -297,15 +300,21 @@ function wireFilm(){
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  function adapt(){
   if(failed)return
+  const id=++attempt
   video.autoplay=!motion.matches
   video.hidden=motion.matches
   still.hidden=!motion.matches
   if(motion.matches)video.pause()
-  else video.play?.()?.catch(()=>{}) // Poster remains available if autoplay is denied.
+  else video.play?.()?.catch(()=>{
+   if(id!==attempt||failed)return
+   video.autoplay=false
+   video.hidden=true
+   still.hidden=false
+  })
  }
  adapt()
  motion.addEventListener?.('change',adapt)
- releaseFilm=()=>{motion.removeEventListener?.('change',adapt);video.pause();releaseFilm=()=>{}}
+ releaseFilm=()=>{attempt++;motion.removeEventListener?.('change',adapt);video.pause();releaseFilm=()=>{}}
 }
 function renderHomeModules(blocks){
  const departmentsRail=categoryStrip()
@@ -424,6 +433,164 @@ function futureStudio(){
  <span class="studyLabel">Catalog photography · ${p.name}</span></a></section>`
 }
 
+// One controller per mounted cover. A manual action always gets a fresh interval.
+let stopCover=()=>{},restartCover=()=>{},finishWelcome=()=>{}
+function rotateCover(hero,doc,win,motion,delay,advance){
+ const panel=hero.querySelector('#feature')
+ let timer,touches=new Set(),away=false,offscreen=false
+ const cleanup=[]
+ function listen(target,event,handler){
+  target.addEventListener(event,handler)
+  cleanup.push(()=>target.removeEventListener(event,handler))
+ }
+ function blocked(){
+  return motion.matches||touches.size>0||away||offscreen||doc.hidden||modal.open
+ }
+ function schedule(){
+  win.clearTimeout(timer)
+  panel.setAttribute('aria-live',blocked()?'polite':'off')
+  if(!blocked())timer=win.setTimeout(()=>{
+   if(!blocked())advance()
+   schedule()
+  },delay)
+ }
+ listen(hero,'pointerdown',e=>{
+  if(e.pointerType==='touch'){touches.add(e.pointerId);schedule()}
+ })
+ for(const type of ['pointerup','pointercancel'])listen(win,type,e=>{
+  if(touches.delete(e.pointerId))schedule()
+ })
+ listen(win,'blur',()=>{if(touches.size){touches.clear();schedule()}})
+ listen(doc,'visibilitychange',schedule)
+ listen(win,'pagehide',()=>{away=true;schedule()})
+ listen(win,'pageshow',()=>{away=false;touches.clear();schedule()})
+ listen(motion,'change',schedule)
+ if(win.IntersectionObserver){
+  const observer=new win.IntersectionObserver(([entry])=>{offscreen=!entry.isIntersecting;schedule()})
+  observer.observe(hero)
+  cleanup.push(()=>observer.disconnect())
+ }
+ schedule()
+ return {schedule,dispose(){away=true;win.clearTimeout(timer);cleanup.forEach(fn=>fn())}}
+}
+function mountCover(){
+ const hero=$('.hero')
+ if(!hero?.addEventListener||route!=='Home')return
+ const control=rotateCover(hero,document,window,matchMedia('(prefers-reduced-motion: reduce)'),prefs.editDelay,()=>changeSlide(slide+1,true))
+ restartCover=control.schedule
+ stopCover=()=>{control.dispose();restartCover=stopCover=()=>{}}
+}
+function welcomeMarkup(){
+ const p=bySlug.get(prefs.arrival.portrait)
+ return `<section class="welcome">
+ <div class="arrivalArt" aria-hidden="true">${prefs.arrival.clip?'<img src="./media/arrival.jpg" width="720" height="1280" alt="">':portrait(p,true)}</div>
+ <div class="arrivalCopy">
+ <span class="eyemark">Welcome to Project Affiliate</span>
+ <h2 id="heading">Your one-stop place for <em>shopping.</em></h2>
+ <p>Explore fashion across retailers. Follow available links to check out on the retailer’s site.</p>
+ <div class="arrivalPlan"><div class="futureBrand"><span>Planned integration<br>Powered by</span><img src="./media/spreeai-wordmark.svg" alt="SPREEAI" width="128" height="31"></div>
+ <p>We plan to offer size detection and virtual try-on using your photo or a digital twin. Uploads and try-on aren’t available yet.</p></div>
+ <button class="enterShop">Explore the collection</button>
+ </div></section>`
+}
+// Keep the poster underneath until playback really starts. No network fallback.
+function silentFilm(video,motion,doc,win){
+ let disposed=false,failed=false,away=false,attempt=0
+ const blocked=()=>disposed||failed||motion.matches||doc.hidden||away
+ function halt(){video.style.opacity='0';video.hidden=true;video.autoplay=false;video.pause()}
+ function adapt(){
+  const id=++attempt
+  if(blocked())return halt()
+  video.muted=true
+  video.hidden=false
+  video.autoplay=true
+  video.play()?.catch(()=>{if(id===attempt&&!blocked())halt()})
+ }
+ video.onplaying=()=>{if(blocked())halt();else video.style.opacity='1'}
+ video.onerror=()=>{failed=true;halt()}
+ const hide=()=>{away=true;adapt()},resume=()=>{away=false;adapt()}
+ motion.addEventListener('change',adapt)
+ doc.addEventListener('visibilitychange',adapt)
+ win.addEventListener('pagehide',hide)
+ win.addEventListener('pageshow',resume)
+ adapt()
+ return ()=>{
+  disposed=true
+  halt()
+  motion.removeEventListener('change',adapt)
+  doc.removeEventListener('visibilitychange',adapt)
+  win.removeEventListener('pagehide',hide)
+  win.removeEventListener('pageshow',resume)
+  video.onerror=video.onplaying=null
+  video.removeAttribute('src')
+  video.load()
+ }
+}
+function welcome(){
+ if(route!=='Home'||!['','#Home'].includes(location.hash)||!modal.querySelector||!modal.showModal)return
+ const key='pa:welcome:1'
+ try{if(sessionStorage.getItem(key))return}catch{}
+ show(welcomeMarkup(),true)
+ const close=modal.querySelector('.close'),enter=modal.querySelector('.enterShop')
+ close.setAttribute('aria-label','Close introduction')
+ close.focus({preventScroll:true})
+ // Safari can skip buttons with Full Keyboard Access off. Keep both exits reachable.
+ modal.onkeydown=e=>{
+  if(e.key!=='Tab'||e.altKey||e.ctrlKey||e.metaKey)return
+  e.preventDefault()
+  const target=e.target===close?enter:e.target===enter?close:e.shiftKey?enter:close
+  target.focus()
+ }
+ const stop=prefs.arrival.clip?mountSilent(modal.querySelector('.arrivalArt'),'arrival'):()=>{}
+ try{sessionStorage.setItem(key,'seen')}catch{}
+ finishWelcome=(restore=true)=>{
+  finishWelcome=()=>{}
+  modal.onkeydown=null
+  stop()
+  if(restore&&route==='Home')main.focus({preventScroll:true})
+ }
+ enter.onclick=()=>modal.close()
+}
+
+// One native player per visible placement. Only local, build-verified media.
+function mountSilent(panel,role){
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const video=document.createElement('video')
+ video.hidden=true
+ video.loop=video.muted=video.playsInline=true
+ video.defaultMuted=true
+ video.preload='none'
+ video.controls=false
+ video.disablePictureInPicture=video.disableRemotePlayback=true
+ video.style.opacity='0'
+ video.poster='./media/'+role+'.jpg'
+ video.src='./media/'+role+'.mp4'
+ panel.append(video)
+ const stop=silentFilm(video,motion,document,window)
+ return ()=>{stop();video.remove?.()}
+}
+let releaseSlot=()=>{}
+function mountSlot(){
+ const panel=$('.slotFrame')
+ if(!panel?.append)return
+ let stop,observer,disposed=false
+ function visible(on){
+  if(disposed)return
+  if(on&&!stop)stop=mountSilent(panel,'editorial')
+  if(!on&&stop){stop();stop=null}
+ }
+ if(window.IntersectionObserver){
+  observer=new window.IntersectionObserver(([entry])=>visible(entry.isIntersecting))
+  observer.observe(panel)
+ }else visible(true)
+ releaseSlot=()=>{
+  disposed=true
+  observer?.disconnect()
+  stop?.()
+  releaseSlot=()=>{}
+ }
+}
+
 'use strict'
 const $ = selector => document.querySelector(selector)
 const main = $('main'), modal = $('dialog')
@@ -492,6 +659,7 @@ ${renderHomeModules({
      changeSlide(slide+(dx<0?1:-1))
    origin=null
  }
+ mountCover()
  featureArea.ontouchcancel=()=>{origin=null}
 }
 function editKeys(e){
@@ -500,8 +668,13 @@ function editKeys(e){
  changeSlide(e.key==='Home'?0:e.key==='End'?edits.length-1:slide+(e.key==='ArrowRight'?1:-1))
  if(e.target.dataset.slide!==undefined) $('.controls [data-slide="'+slide+'"]').focus()
 }
-function changeSlide(n){
- $('#feature').innerHTML=feature(n)
+function changeSlide(n,automatic=false){
+ if(!automatic)restartCover()
+ const panel=$('#feature')
+ // Restore the same link position without scrolling or moving focus from the controls.
+ const index=panel.contains?.(document.activeElement)?Array.from(panel.querySelectorAll('a')).indexOf(document.activeElement):-1
+ panel.innerHTML=feature(n)
+ if(index>=0)panel.querySelectorAll('a')[index]?.focus({preventScroll:true})
  $('.hero').className='hero tone'+slide
  for(const b of document.querySelectorAll('[data-slide]'))b.setAttribute('aria-pressed',Number(b.dataset.slide)===slide)
 }
@@ -614,6 +787,8 @@ function showMore(){
 }
 modal.onclose=()=>{
  if(modal.open)return
+ finishWelcome()
+ restartCover()
  modal.innerHTML=''
  if(!main.hasAttribute('data-item')&&/^#Account(?:\/looks)?$/.test(location.hash)){
   history.replaceState(history.state,'','#Home')
@@ -621,10 +796,12 @@ modal.onclose=()=>{
   document.querySelectorAll('header a').forEach(a=>a.setAttribute('aria-current',a.hash==='#Home'?'page':'false'))
  }
 }
-function show(body) {
+function show(body,arrival=false) {
   modal.innerHTML='<button aria-label="Close" class="close">×</button>'+body
+  if(arrival)modal.querySelector('.close').setAttribute('autofocus','')
   if(!modal.open)modal.showModal()
   else modal.querySelector('.close').focus()
+  restartCover()
   modal.scrollTop=0
 }
 // Session-only history, limited to five slugs. No requests or tracking.
@@ -707,9 +884,6 @@ function feedback(message){
     timer=setTimeout(()=>el.textContent='',1850)
   }
 }
-function count(){
-  $('#saved').setAttribute('aria-label','Saved items, '+saved.size)
-  $('#saved').innerHTML=heart+'<span>Saved</span>'+(saved.size?' ('+saved.size+')':'') }
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b && openAccountLink(e))return
@@ -761,7 +935,6 @@ document.addEventListener('click',e=>{
     saved.has(id)?saved.delete(id):saved.add(id)
     let stored=true
     try {localStorage.setItem(key, JSON.stringify([...saved].map(id=>products[id].slug)))} catch {stored=false}
-    count()
     feedback(stored?(saved.has(id)?'Added to saved items':'Removed from saved items'):'Storage unavailable · change applies to this page only')
     document.querySelectorAll('[data-id="'+id+'"]').forEach(el=>{
       el.setAttribute('aria-pressed',saved.has(id))
@@ -789,6 +962,9 @@ document.addEventListener('keydown',e=>{
   openSearch()
 })
 function render(event){
+  releaseSlot()
+  stopCover()
+  finishWelcome(false)
   releaseFilm()
   linksOnly=false
   todayKey=currentDay()
@@ -803,10 +979,12 @@ function render(event){
     const start=route==='Account/looks'?2:0
     route='Home'
     home()
+    mountSlot()
     account(start)
     return
   }
   else listing()
+  mountSlot()
   if(main.dataset.mode==='1')setMode(1)
   if(route==='StyleDesk'&&$('.desk')){
     const target=$('.desk')
@@ -821,7 +999,6 @@ function render(event){
   }
 }
 
-count()
 if(main.hasAttribute('data-item')) {
   const current=products[Number(main.dataset.item)]
   handoff()
@@ -833,11 +1010,11 @@ if(main.hasAttribute('data-item')) {
 } else {
   window.onhashchange=render
   render()
+  welcome()
 }
 // A page restored from the browser cache may have stale heart states.
 function syncSaved(){
   restoreSaved()
-  count()
   if(route==='Saved') {scope=products.filter(p=>saved.has(p.id)); results(visible)}
   for(const el of document.querySelectorAll('[data-id]')){
     const active=saved.has(Number(el.dataset.id))

@@ -1,5 +1,6 @@
 /* The first layer defines reusable roles. Product photography keeps its native colors. */
 :root{
+ --brandPanel:transparent;--brandInset:0;--brandInk:var(--ink);
  color-scheme:light;
  --canvas:#ffffff;--paper:#f7f7f7;--surface:#f1f1f1;--pressed:#dfdfdf;
  --ink:#141414;--muted:#535353;--accent:#181818;--action:#111111;
@@ -11,6 +12,7 @@
  accent-color:var(--accent);caret-color:var(--ink);background:var(--canvas);color:var(--ink)
 }
 :root[data-theme=dark]{
+ --brandPanel:var(--inverse);--brandInset:12px;--brandInk:var(--deep);
  color-scheme:dark;
  --canvas:#101010;--paper:#191919;--surface:#232323;--pressed:#363636;
  --ink:#fafafa;--muted:#bbbbbb;--accent:#eeeeee;--action:#f8f8f8;
@@ -1508,3 +1510,58 @@ main .empty .shelf{padding-inline:4px}
  main .listing .filters{padding-block:12px}
 }
 .arrivals .photoNote{font-size:var(--label);color:var(--muted);margin:0 0 18px;line-height:1.45}
+
+.arrivalArt video[hidden]{display:none}
+dialog:has(.welcome) button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px var(--canvas)}
+.futureBrand img{background:transparent;padding:0;width:132px}
+.futureBrand{background:var(--brandPanel);color:var(--brandInk);padding:var(--brandInset);width:fit-content;max-width:100%;border-radius:6px}
+dialog:has(.welcome){width:min(960px,94vw);max-width:none;max-height:92vh;max-height:92dvh;background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden}
+dialog:has(.welcome) .close{top:10px;right:10px;box-shadow:0 0 0 1px var(--hairline)}
+.welcome{display:grid;grid-template-columns:min(43%,49dvh) 1fr;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;font-family:inherit;text-align:left}
+.arrivalCopy{align-self:center;padding:60px clamp(28px,4vw,58px) 44px}
+.arrivalCopy h2{font-family:var(--display);font-size:clamp(44px,4.5vw,68px);line-height:1.01;font-weight:400;letter-spacing:-.035em;text-wrap:balance;margin:20px 0}
+.arrivalCopy p{font-size:17px;line-height:1.48;margin:0}
+.arrivalPlan{border-top:1px solid var(--line);margin:25px 0;padding-top:22px}
+.arrivalPlan .futureBrand{margin:0 0 14px}
+.arrivalPlan p{font-size:15px;color:var(--muted)}
+.enterShop{width:100%;min-height:52px;background:var(--ink);color:var(--canvas);font-size:16px;padding:12px 16px;font-weight:600}
+.enterShop:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:720px){
+ dialog:has(.welcome){width:min(94vw,450px)}
+ .welcome{display:block}
+ .arrivalCopy{padding:22px 20px 24px}
+ .arrivalCopy .eyemark{font-size:11px;letter-spacing:.09em}
+ .arrivalCopy h2{font-size:clamp(36px,10vw,46px);margin:12px 0}
+ .arrivalCopy p{font-size:15px}
+ .arrivalPlan{margin:16px 0;padding-top:16px}
+ .arrivalPlan .futureBrand{gap:10px;margin-bottom:10px}
+ .arrivalPlan .futureBrand span{font-size:13px}
+ .arrivalPlan .futureBrand img{width:106px}
+ .arrivalPlan p{font-size:14px}
+}
+.cinema [hidden]{display:none}
+.cinema video,.arrivalArt video{pointer-events:none}
+dialog:has(.welcome){margin:auto}
+@media(max-width:720px) and (max-height:705px){
+ .arrivalCopy{padding:16px 18px}
+ .arrivalCopy h2{margin:8px 0}
+ .arrivalPlan{margin:12px 0;padding-top:12px}
+ .arrivalPlan .futureBrand{margin-bottom:6px}
+ .arrivalCopy .enterShop{min-height:46px}
+}
+
+/* Preserve the entire frame, including heads at both ends of the motion. */
+.arrivalArt,.slotFrame{position:relative;isolation:isolate;background:var(--surface)}
+.arrivalArt{align-self:center;width:100%;aspect-ratio:9/16}
+:is(.arrivalArt,.slotFrame) :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+main .adSlot{width:min(92%,900px);margin-inline:auto;padding:20px clamp(12px,2vw,26px) clamp(12px,2vw,26px);gap:4px}
+main .adSlot small{font-size:14px}
+.slotFrame{aspect-ratio:848/480;width:100%;max-width:848px;margin-top:14px}
+@media(max-width:720px){
+ .arrivalArt{width:min(100%,36dvh);margin-inline:auto}
+ .welcome{background:var(--surface);scroll-padding-block:58px 12px}
+ .arrivalCopy{background:var(--paper)}
+ dialog:has(.welcome) .close{top:6px;right:6px}
+ .enterShop{scroll-margin-bottom:12px}
+ main .adSlot{width:100%;padding:16px 10px 10px}
+}
