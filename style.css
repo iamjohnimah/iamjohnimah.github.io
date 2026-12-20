@@ -1125,19 +1125,22 @@ dialog:has(.studio){
  border-radius:22px;overflow:hidden;margin:auto;color:var(--ink);background:var(--canvas)
 }
 dialog:has(.studio)::backdrop{background:var(--veil);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-dialog:has(.studio) .close{top:14px;right:18px;background:var(--hairline);font:300 29px/1 Arial,sans-serif}
-.studio{height:100%;overflow:auto;overscroll-behavior:contain;padding:32px;font:400 17px/1.4 Afacad,"Avenir Next",Arial,sans-serif;overflow-wrap:anywhere}
-.studio h1{font-family:inherit;font-size:36px;line-height:1.08;letter-spacing:-1.1px;font-weight:400;margin:8px 0}
+dialog:has(.studio) .close{top:14px;right:18px;background:var(--hairline);font-family:inherit;font-weight:300;font-size:29px;line-height:1}
+.studio{height:100%;overflow:auto;overscroll-behavior:contain;padding:32px;font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+/* Inherit the shop body stack and use the collection display role at modal sizes. */
+dialog:has(.studio),.studio :is(button,input,select,textarea,summary){font-family:inherit}
+.studio :is(h1,h2,h3){font-family:var(--display);font-weight:400;letter-spacing:.012em}
+.studio h1{font-size:36px;line-height:1.08;margin:8px 0}
 .studioHead{max-width:min(623px,100% - 50px)}
 .studio p,.studio small,.studio button:disabled{color:var(--muted)}
-.studio .overline{text-transform:uppercase;letter-spacing:.17em;font-weight:500;color:var(--ink)}
+.studio .overline{text-transform:uppercase;letter-spacing:.15em;font-weight:600;color:var(--ink)}
 .studioHead .overline{font-size:12px}
-.studio h2{font:inherit;font-size:27px;line-height:1.15;letter-spacing:-.45px;margin:0 0 10px}
+.studio h2{font-size:27px;line-height:1.15;margin:0 0 10px}
 .studio small{display:block;font-size:14px}
 .studio button:disabled{cursor:default}
 .studio :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .studioNav{display:flex;gap:8px;padding:4px;background:var(--surface);border-radius:12px;margin:20px 0 18px}
-.studioNav button{padding:0 18px;min-height:47px;color:var(--muted);border-radius:8px}
+.studioNav button{font-weight:500;letter-spacing:.01em;padding:0 18px;min-height:47px;color:var(--muted);border-radius:8px}
 .studioNav button[aria-selected=true]{color:var(--ink);background:var(--canvas);box-shadow:0 1px 5px var(--hairline)}
 .studioNav button:hover,.studio a:hover,.studio .authLinks button:hover{color:var(--ink)}
 .studio :is(a:not(.miniPiece),.authLinks button){display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
@@ -1173,7 +1176,7 @@ dialog:has(.studio) .close{top:14px;right:18px;background:var(--hairline);font:3
 .identity{padding-top:24px;gap:clamp(30px,6vw,76px)}
 .identity .overline{padding-bottom:8px}
 .identity p+small{margin:18px 0 30px;font-size:13px}
-.mockSubmit{width:100%;margin-top:18px;border-radius:8px;min-height:45px}
+.mockSubmit{font-weight:600;width:100%;margin-top:18px;border-radius:8px;min-height:45px}
 .authLinks{margin-top:6px;gap:0 24px}
 .appearance,.appearance button,.miniPiece,.lookRow{display:flex;align-items:center;gap:14px}
 .appearance{justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -1189,7 +1192,7 @@ dialog:has(.studio) .close{top:14px;right:18px;background:var(--hairline);font:3
 .miniPiece b,.miniPiece small{display:block}
 .miniPiece .frame{width:76px;flex:none;aspect-ratio:4/5}
 .miniPiece small{font-size:13px;color:var(--muted);margin-top:4px}
-.appearance h3{font-size:17px;font-weight:500}
+.appearance h3{font-size:17px}
 @media(max-width:900px){
  .identity,.profileGrid{grid-template-columns:minmax(0,1fr)}
  .identity{max-width:540px}
