@@ -17,11 +17,18 @@
 <header>
 
 <div class="mast">
-<nav aria-label="Departments"><a href="#Women">Women</a><a href="#Men">Men</a><a href="#All">Shop All</a></nav>
 <a class="logo" href="#Home"><img src="./assets/wordmark.svg" alt="Project Affiliate"></a>
-<div class="tools"><button data-search aria-keyshortcuts="/" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button><a class="accountLink" href="#Account" aria-label="My Account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 22c0-11 18-11 18 0"/></svg>My Account</a></div>
+<div class="finder" role="search" aria-label="Catalog">
+<input id="findPiece" type="search" enterkeyhint="search" maxlength="120" placeholder="Search catalog" aria-label="Search the catalog">
+<button data-search aria-keyshortcuts="/" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span></button>
+<a href="#Photo" aria-label="Search by photo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>Photo</a>
 </div>
+<div class="tools"><a href="#Bag" class="bagLink" aria-label="Shopping bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 1V6a4 4 0 0 1 8 0v2"/></svg><span>Bag</span><b data-count>0</b></a><a class="accountLink" href="#Account" aria-label="My Account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 22c0-11 18-11 18 0"/></svg>My Account</a></div>
+</div>
+<div class="shopNav">
+<nav aria-label="Departments"><a href="#Women">Women</a><a href="#Men">Men</a><a href="#All">Shop All</a></nav>
 <nav class="cats" aria-label="Categories"><a href="#Discover">Discover</a><a href="#Designers">Designers</a><a href="#Dresses">Dresses</a><a href="#Tops">Tops</a><a href="#Bottoms">Bottoms</a><a href="#Outerwear">Outerwear</a><a href="#Knitwear">Knitwear</a><a href="#Shoes">Shoes</a><a href="#Accessories">Accessories</a></nav>
+</div>
 </header>
 <main tabindex="-1"></main>
 <footer>
@@ -40,6 +47,8 @@
     <nav aria-label="Footer collections"><strong>Edits</strong><a href="#OffDuty">Off Duty</a><a href="#AfterDark">After Dark</a><a href="#ColorPlay">Color Play</a><a href="#Saved">Saved items</a><a href="#Account">My Account</a></nav>
     <div class="disclosure"><strong>About the catalog</strong><p>Snapshot from December 19, 2026. Selected pieces link to brand sites. No live stock, sizing, checkout, affiliate tracking or Backroom connection.</p><button data-about>How this works</button></div>
   </div>
+  <section class="futureApp" aria-label="Future mobile app"><div><strong>Project Affiliate on the go</strong><p>App planned · No downloads available</p></div>
+  <div class="platforms"><span><small>Planned for iOS</small>App Store</span><span><small>Planned for Android</small>Google Play</span></div></section>
   <div class="legal"><span>© 2026 Project Affiliate</span><span>Privacy policy · Placeholder only</span><button data-top>Back to top ↑</button></div>
 </footer>
 

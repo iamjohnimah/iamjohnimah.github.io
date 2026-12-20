@@ -1,5 +1,5 @@
 'use strict'
-const editorial={"edits":[{"slug":"OffDuty","title":"Off Duty","line":"Outerwear, hoodies and relaxed fits.","pieces":["gold-rush-puffer-black","accolade-hoodie-espresso","dsyf-wide-leg-sweatpant","shearling-biker-vest","ma-1-bomber-jacket","garment-dyed-chore-jacket-in-denim","midweight-puffer","bex-super-stretch-high-rise-wide-leg-jeans","the-renew-long-parka-black","barney-cotton-quarter-zip-sweater","the-baggy-jean","cashmere-boyfriend-sweater","cropped-accolade-crewneck-paradise-pink","demo-site-denim-stitch-baggy-jeans-dark-blue","outreach065","v-layered-tank-moss-lemon"]},{"slug":"AfterDark","title":"After Dark","line":"Evening dresses and finishing touches.","pieces":["faux-leather-granada-dress","zoah-velvet-dress","eggplant-rhinestone-neckline-satin-midi-dress","lace-pleated-long-sleeve-midi","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","miss-z-lace-sling-100mm-slingback-pumps","beaux-tiered-mini-dress","crepe-mini-dress-demosite","lydfrance-sandro-mini-mambo-suede-bag","ysl-dove-earrings-ceramic-resin","toryburch-mirror-embellished-cotton-dress","proenzaschouler-nilo-textured-jacquard-dress","roanne-panelled-knit-maxi-dress-demosite","esperanza-dress-black","cecilia-pump","viscose-crepe-jersey-one-shoulder-dress"]},{"slug":"ColorPlay","title":"Color Play","line":"Bold color, from knits to dresses.","pieces":["deimos-top-pepper-demosite","cropped-accolade-crewneck-paradise-pink","infinity-skirt-pepper-demosite","v-layered-tank-moss-lemon","denim-jacket-demo-site","goddess-ribbed-first-pick-bra-tank-azure-blue-white","form-cami-ruby-terracotta","jinori-crystal-dress","liberowe-fringed-tweed-jacket","aubergine-pleated-charmeuse-tiered-gown-with-ruffle-straps","wool-cashmere-cable-knit-mini-dress-demosite","patterned-pleated-dress","ombre-feather-embroidered-silk-chiffon-gown","maricela-dress","odlr-beaded-floral-embroidered-pencil-dress-ivr","jillian-silk-dress"]}],"picks":["cashmere-boyfriend-sweater","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","dsyf-wide-leg-sweatpant","faux-leather-granada-dress","garment-dyed-chore-jacket-in-denim","ysl-dove-earrings-ceramic-resin","arcadia-zip-high-top-booties","astrielle-button-front-oversized-shirt","quilted-city-jacket","ma-1-bomber-jacket","the-flare-jean-in-super-stretch-denim","lydfrance-sandro-mini-mambo-suede-bag"],"departments":["cashmere-boyfriend-sweater","shearling-biker-vest"],"windows":{"dsyf-wide-leg-sweatpant":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/dfyf-wide-leg-sweatpant-fgdsyf-flc006u-black"],"yusra-earring-mother-of-pearl":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/yusra-earring-mother-of-pearl"],"womens-tricot-slim-track-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-womens-slim-track-jacket-rw01222-black"],"the-caldera-clutch-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/the-caldera-clutch-faded-python"],"veronica-sandal-chianti":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/veronica-sandal-chianti"],"caterina-boot-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/caterina-boot-faded-python"],"maren-knit-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/maren-dress-off-white"],"evelis-earring-antique-silver":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/evelis-earring-antique-silver"],"ripstop-moto-half-zip-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-moto-half-zip-jacket-rw01628-black"],"mahina-sandal-saddle":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/mahina-sandal-saddle"],"claire-sandal-multi":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/claire-sandal-multi"],"solana-earring-brushed-brass":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/solana-earring-brushed-brass"],"varsha-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/mini-dresses/products/varsha-dress-off-white"],"chii-gown-black":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/chii-dress-black"]},"presentation":{"placements":["home","listing"],"modules":["departmentsRail","future","rotation","departments","film","advertisement","desk","palette"],"film":{"title":"In the light","clip":"light.mp4","mobile":"light-small.mp4","poster":"light.jpg"},"categories":["chii-gown-black","astrielle-button-front-oversized-shirt","the-flare-jean-in-super-stretch-denim","barney-cotton-quarter-zip-sweater","ripstop-moto-half-zip-jacket","veronica-sandal-chianti","the-caldera-clutch-faded-python"],"filmNote":"Sunlight through blinds falls across a model wearing red sunglasses.","railTitle":"In rotation","crops":{"chii-gown-black":[4,50,15],"astrielle-button-front-oversized-shirt":[1,50,17],"the-flare-jean-in-super-stretch-denim":[4,50,55],"barney-cotton-quarter-zip-sweater":[1,50,18],"ripstop-moto-half-zip-jacket":[3,50,15],"veronica-sandal-chianti":[0,50,65],"the-caldera-clutch-faded-python":[2,50,50],"gold-rush-puffer-black":[1,50,0],"accolade-hoodie-espresso":[1,50,0],"faux-leather-granada-dress":[1,50,2],"zoah-velvet-dress":[1,50,0],"deimos-top-pepper-demosite":[1,50,4],"cropped-accolade-crewneck-paradise-pink":[4,50,15],"cashmere-boyfriend-sweater":[1,50,8],"shearling-biker-vest":[2,50,20]},"studio":{"title":"See it on you.","portrait":"cashmere-boyfriend-sweater","note":"We plan to let you upload a photo or choose a digital twin. SPREEAI would help detect your size and show how garments could look on you."},"editDelay":8000,"arrival":{"portrait":"faux-leather-granada-dress","clip":{"credit":"Project Affiliate · supplied original","sha256":"1ba63ce824420e1f3069c03f367c5b5b29de837245a42b304c76425a3a4b8c5e"}},"credit":"MART PRODUCTION / Pexels"}};
+const editorial={"edits":[{"slug":"OffDuty","title":"Off Duty","line":"Outerwear, hoodies and relaxed fits.","pieces":["gold-rush-puffer-black","accolade-hoodie-espresso","dsyf-wide-leg-sweatpant","shearling-biker-vest","ma-1-bomber-jacket","garment-dyed-chore-jacket-in-denim","midweight-puffer","bex-super-stretch-high-rise-wide-leg-jeans","the-renew-long-parka-black","barney-cotton-quarter-zip-sweater","the-baggy-jean","cashmere-boyfriend-sweater","cropped-accolade-crewneck-paradise-pink","demo-site-denim-stitch-baggy-jeans-dark-blue","outreach065","v-layered-tank-moss-lemon"]},{"slug":"AfterDark","title":"After Dark","line":"Evening dresses and finishing touches.","pieces":["faux-leather-granada-dress","zoah-velvet-dress","eggplant-rhinestone-neckline-satin-midi-dress","lace-pleated-long-sleeve-midi","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","miss-z-lace-sling-100mm-slingback-pumps","beaux-tiered-mini-dress","crepe-mini-dress-demosite","lydfrance-sandro-mini-mambo-suede-bag","ysl-dove-earrings-ceramic-resin","toryburch-mirror-embellished-cotton-dress","proenzaschouler-nilo-textured-jacquard-dress","roanne-panelled-knit-maxi-dress-demosite","esperanza-dress-black","cecilia-pump","viscose-crepe-jersey-one-shoulder-dress"]},{"slug":"ColorPlay","title":"Color Play","line":"Bold color, from knits to dresses.","pieces":["deimos-top-pepper-demosite","cropped-accolade-crewneck-paradise-pink","infinity-skirt-pepper-demosite","v-layered-tank-moss-lemon","denim-jacket-demo-site","goddess-ribbed-first-pick-bra-tank-azure-blue-white","form-cami-ruby-terracotta","jinori-crystal-dress","liberowe-fringed-tweed-jacket","aubergine-pleated-charmeuse-tiered-gown-with-ruffle-straps","wool-cashmere-cable-knit-mini-dress-demosite","patterned-pleated-dress","ombre-feather-embroidered-silk-chiffon-gown","maricela-dress","odlr-beaded-floral-embroidered-pencil-dress-ivr","jillian-silk-dress"]}],"picks":["cashmere-boyfriend-sweater","gucci-horsebit-ristretto-medium-shoulder-bag-sand-brown-a006kqfaggx9651","dsyf-wide-leg-sweatpant","faux-leather-granada-dress","garment-dyed-chore-jacket-in-denim","ysl-dove-earrings-ceramic-resin","arcadia-zip-high-top-booties","astrielle-button-front-oversized-shirt","quilted-city-jacket","ma-1-bomber-jacket","the-flare-jean-in-super-stretch-denim","lydfrance-sandro-mini-mambo-suede-bag"],"departments":["cashmere-boyfriend-sweater","shearling-biker-vest"],"windows":{"dsyf-wide-leg-sweatpant":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/dfyf-wide-leg-sweatpant-fgdsyf-flc006u-black"],"yusra-earring-mother-of-pearl":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/yusra-earring-mother-of-pearl"],"womens-tricot-slim-track-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-womens-slim-track-jacket-rw01222-black"],"the-caldera-clutch-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/new-arrivals/products/the-caldera-clutch-faded-python"],"veronica-sandal-chianti":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/veronica-sandal-chianti"],"caterina-boot-faded-python":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/caterina-boot-faded-python"],"maren-knit-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/maren-dress-off-white"],"evelis-earring-antique-silver":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/evelis-earring-antique-silver"],"ripstop-moto-half-zip-jacket":["2026-12-19","2027-03-19","Fear of God","https://fearofgod.com/products/essentials-moto-half-zip-jacket-rw01628-black"],"mahina-sandal-saddle":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/mahina-sandal-saddle"],"claire-sandal-multi":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/claire-sandal-multi"],"solana-earring-brushed-brass":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/solana-earring-brushed-brass"],"varsha-dress-off-white":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/collections/mini-dresses/products/varsha-dress-off-white"],"chii-gown-black":["2026-12-19","2027-03-19","Cult Gaia","https://cultgaia.com/products/chii-dress-black"]},"presentation":{"placements":["home","listing"],"modules":["departmentsRail","future","rotation","departments","film","advertisement","desk","stillLife","palette"],"film":{"title":"In the light","clip":"light.mp4","mobile":"light-small.mp4","poster":"light.jpg"},"categories":["chii-gown-black","astrielle-button-front-oversized-shirt","the-flare-jean-in-super-stretch-denim","barney-cotton-quarter-zip-sweater","ripstop-moto-half-zip-jacket","veronica-sandal-chianti","the-caldera-clutch-faded-python"],"filmNote":"Sunlight through blinds falls across a model wearing red sunglasses.","railTitle":"In rotation","crops":{"chii-gown-black":[4,50,15],"astrielle-button-front-oversized-shirt":[1,50,17],"the-flare-jean-in-super-stretch-denim":[4,50,55],"barney-cotton-quarter-zip-sweater":[1,50,18],"ripstop-moto-half-zip-jacket":[3,50,15],"veronica-sandal-chianti":[0,50,65],"the-caldera-clutch-faded-python":[2,50,50],"gold-rush-puffer-black":[1,50,0],"accolade-hoodie-espresso":[1,50,0],"faux-leather-granada-dress":[1,50,2],"zoah-velvet-dress":[1,50,0],"deimos-top-pepper-demosite":[1,50,4],"cropped-accolade-crewneck-paradise-pink":[4,50,15],"cashmere-boyfriend-sweater":[1,50,8],"shearling-biker-vest":[2,50,20]},"studio":{"title":"See it on you.","portrait":"cashmere-boyfriend-sweater","note":"We plan to let you upload a photo or choose a digital twin. SPREEAI would help detect your size and show how garments could look on you."},"editDelay":8000,"arrival":{"portrait":"faux-leather-granada-dress","clip":{"credit":"Project Affiliate · supplied original","sha256":"1ba63ce824420e1f3069c03f367c5b5b29de837245a42b304c76425a3a4b8c5e"}},"credit":"MART PRODUCTION / Pexels"}};
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 6-1 12 6 18-1 26 5 21 12Z"/></svg>'
 const price=p=>p.price
 const url=p=>'./'+p.slug+'.html'
@@ -8,12 +8,20 @@ const photo=(p,index=0,eager=false)=>`<span class="frame"><img class="tile" load
 function saveButton(p, label=false, active=false) {
   return `<button class="save" data-id="${p.id}" aria-label="Save item, ${p.name}" aria-pressed="${active}">${heart}${label ? '<span>'+(active?'Saved':'Save item')+'</span>':''}</button>`
 }
-function productCard(p,mode=0,active=false,retailer=false) {
-  if(p.offer)mode=0
+function bagButton(p,inside=false){
+ const text=inside?'Remove from bag':'Add to bag'
+ return `<button class="bagAction" data-bag="${p.id}" data-inside="${inside}" data-name="${p.name}" aria-label="${text}, ${p.name}">${text}</button>`
+}
+function merchantLink(p,retailer){
   const action=p.offer?.stock===null?'Check availability with '+retailer?.[2]:'Shop at '+retailer?.[2]
-  const notice=p.offer?(p.offer.demo?'Fictional test · Placeholder photo':retailer?'We may earn a commission if you buy through this link.':'Retailer link unavailable'):''
   const merchant=retailer ? `<a class="atBrand" data-merchant="${p.slug}" href="${p.offer?retailer[3].replaceAll('&','&amp;'):retailer[3]}" rel="${p.offer?'sponsored ':''}noreferrer" referrerpolicy="no-referrer" aria-label="${action} — ${p.name}">${action}</a>` : ''
-  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span>${p.offer?'<small>Product photo only · '+p.offer.updated.slice(0,10)+'</small>':''}</a>${notice?'<small class="affiliateNote">'+notice+'</small>':''}${merchant}${saveButton(p,false,active)}<button class="peek" ${p.images.length===1?'hidden ':''}data-title="${p.name}" data-peek="${p.id}" aria-label="Next photo of ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 6v15h14M8 14l4-4 3 3 2-2 4 4"/></svg><span>${mode+1} / ${p.images.length}</span></button></article>`
+  return merchant
+}
+function productCard(p,mode=0,active=false,retailer=false,inside=false) {
+  if(p.offer)mode=0
+  const notice=p.offer?(p.offer.demo?'Fictional test · Placeholder photo':retailer?'We may earn a commission if you buy through this link.':'Retailer link unavailable'):''
+  const merchant=merchantLink(p,retailer)
+  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span>${p.offer?'<small>Product photo only · '+p.offer.updated.slice(0,10)+'</small>':''}</a>${notice?'<small class="affiliateNote">'+notice+'</small>':''}${merchant}${saveButton(p,false,active)}<button class="peek" ${p.images.length===1?'hidden ':''}data-title="${p.name}" data-peek="${p.id}" aria-label="Next photo of ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 6v15h14M8 14l4-4 3 3 2-2 4 4"/></svg><span>${mode+1} / ${p.images.length}</span></button>${bagButton(p,inside)}</article>`
 }
 
 
@@ -91,6 +99,7 @@ function browseRelated(p){
   const [name,list]=options[b.dataset.group]
   grid.innerHTML=list?list.slice(0,4).map(card).join(''):relatedIds.length?resetRelated():original
   for(const el of panel.querySelectorAll('button'))el.setAttribute('aria-pressed',b===el)
+  paintBag()
   for(const el of grid.querySelectorAll('.save'))el.setAttribute('aria-pressed',saved.has(Number(el.dataset.id)))
   $('.selectionStatus').textContent=(list?Math.min(4,list.length):grid.children.length)+' pieces · '+name
  }
@@ -591,6 +600,192 @@ function mountSlot(){
  }
 }
 
+// Local pixel comparison, no image transport or persistent query data.
+let gridPromise,photoSequence=0
+function loadGrid(){
+ if(!gridPromise)gridPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='./photo-index.js'
+  script.onload=()=>{
+   try{
+    const rows=window.paPhotoRows.map(([path,encoded])=>{
+     const s=atob(encoded)
+     if(s.length!==192)throw Error()
+     return [path,Uint8Array.from(s,c=>c.charCodeAt(0))]
+    })
+    delete window.paPhotoRows
+    resolve(rows)
+   }catch{reject(Error('Photo index unavailable. Try text search.'))}
+  }
+  script.onerror=()=>reject(Error('Photo index unavailable. Try text search.'))
+  document.head.append(script)
+ }).catch(e=>{gridPromise=null;throw e})
+ return gridPromise
+}
+function colorGrid(rgba){
+ const out=new Uint8Array(192)
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++)for(let c=0;c<3;c++){
+  let sum=0
+  for(let j=y*8;j<y*8+8;j++)for(let i=x*8;i<x*8+8;i++)sum+=rgba[(64*j+i)*4+c]
+  out[(y*8+x)*3+c]=Math.round(sum/64)
+ }
+ return out
+}
+function nearestPhotos(query,rows,catalog){
+ const distances=new Map()
+ for(const [path,grid] of rows){
+  let d=0
+  for(let i=0;i<192;i++){
+   const delta=query[i]-grid[i]
+   d+=delta*delta
+  }
+  distances.set(path,d)
+ }
+ return catalog.map(p=>[p,Math.min(...p.images.map(path=>distances.get(path)??Infinity))])
+  .filter(pair=>Number.isFinite(pair[1])).sort((a,b)=>a[1]-b[1]).slice(0,36).map(pair=>pair[0])
+}
+function photoTools(){
+ return `<div class="photoBox">
+ <div><strong>Find similar photos</strong><p>Compare color and composition with catalog photos on this device. A close crop works best. Results are approximate, even for unrelated images.</p>
+ <p>Your photo is processed here and never sent. No virtual try-on. Leaving this search clears the comparison.</p></div>
+ <div class="photoDrop"><label for="photoFile">Choose or drop one image</label>
+ <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photoHelp">
+ <small id="photoHelp">JPEG, PNG or WebP · 8 MB maximum</small></div>
+ <p class="photoStatus" aria-live="polite">Showing all pieces until you choose a photo.</p>
+ <button class="clearPhoto" hidden>Clear photo search</button></div>`
+}
+function photoError(file){
+ if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type))return 'Choose one JPEG, PNG or WebP file.'
+ if(file.size>8000000||!file.size)return 'Choose a nonempty image up to 8 MB.'
+ return ''
+}
+async function readPhoto(file){
+ if(typeof createImageBitmap!=='function')throw Error('Image decoding unavailable. Try text search.')
+ let bitmap
+ try{
+  bitmap=await createImageBitmap(file,{resizeWidth:64,resizeHeight:64,resizeQuality:'high'})
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=64
+  const ctx=canvas.getContext('2d')
+  ctx.fillStyle='white'
+  ctx.fillRect(0,0,64,64)
+  ctx.drawImage(bitmap,0,0,64,64)
+  return colorGrid(ctx.getImageData(0,0,64,64).data)
+ }catch{throw Error('This image could not be read. Try another photo.')}
+ finally{bitmap?.close()}
+}
+function wirePhoto(){
+ const drop=$('.photoBox'),input=$('#photoFile'),status=$('.photoStatus'),clear=$('.clearPhoto')
+ function reset(){
+  photoSequence++
+  input.value=''
+  clear.hidden=true
+  scope=products.slice()
+  status.textContent='Showing all pieces until you choose a photo.'
+  $('#reset').onclick()
+ }
+ clear.onclick=()=>{reset();input.focus()}
+ async function choose(files){
+  if(!files.length)return
+  const file=files.length===1?files[0]:null
+  reset()
+  const request=photoSequence
+  const error=photoError(file)
+  if(error){status.textContent=error+' Showing the full catalog.';return}
+  status.textContent='Comparing locally…'
+  clear.hidden=false
+  try{
+   const [query,rows]=await Promise.all([readPhoto(file),loadGrid()])
+   if(request!==photoSequence)return
+   const ranked=nearestPhotos(query,rows,products)
+   if(!ranked.length)throw Error('No indexed photos available.')
+   scope=ranked
+   status.textContent='Closest '+scope.length+' by color and composition. Filters narrow these results.'
+   results()
+  }catch(e){
+   if(request!==photoSequence)return
+   reset()
+   status.textContent=e.message+' Showing the full catalog.'
+  }
+ }
+ input.onchange=()=>choose(input.files)
+ drop.ondragover=e=>e.preventDefault()
+ drop.ondrop=e=>{e.preventDefault();return choose(e.dataTransfer.files)}
+}
+
+// Only the catalog slug is stored. Re-resolve every price and reviewed URL on display.
+const bagKey='pa:bag:1'
+let bag=new Set(),bagError=''
+function readBag(){
+ try{
+  const raw=JSON.parse(localStorage.getItem(bagKey)??'[]')
+  if(!Array.isArray(raw))throw Error()
+  bag=new Set(raw.filter(s=>typeof s==='string'&&bySlug.has(s)))
+  bagError=''
+  return true
+ }catch{
+  bagError='Bag storage is unavailable or unreadable. No changes were saved.'
+  return false
+ }
+}
+function paintBag(){
+ const a=$('.bagLink')
+ a.setAttribute('aria-label','Shopping bag, '+bag.size+(bag.size===1?' piece':' pieces'))
+ $('[data-count]').textContent=String(bag.size)
+ for(const b of document.querySelectorAll('[data-bag]')){
+  const p=products[Number(b.dataset.bag)]
+  const text=bag.has(p.slug)?'Remove from bag':'Add to bag'
+  b.dataset.inside=String(bag.has(p.slug))
+  b.textContent=text
+  b.setAttribute('aria-label',text+', '+b.dataset.name)
+ }
+}
+function changeBag(id,remove){
+ const p=products[id]
+ if(!p)return
+ const pos=[...bag].indexOf(p.slug)
+ if(readBag()){
+  const next=new Set(bag)
+  if(remove)next.delete(p.slug)
+  else next.add(p.slug)
+  try{
+   localStorage.setItem(bagKey,JSON.stringify([...next]))
+   bag=next
+  }catch{bagError='Could not save this change. Check browser storage.'}
+ }
+ paintBag()
+ if(route==='Bag'){
+  renderBag()
+  const buttons=document.querySelectorAll('[data-bag-remove]')
+  const next=buttons[Math.max(0,Math.min(pos,buttons.length-1))]||$('.bagPage h1')
+  next.focus()
+ }
+ feedback(bagError||(remove?'Removed from bag':'Added to bag · No stock reserved'))
+}
+function bagRow(p){
+ const row=linked(p)&&editorial.windows[p.slug]
+ const destination=row?merchantLink(p,row):''
+ const note=row?(p.offer?'We may earn a commission if you buy through this link. ':'')+'Link reviewed '+row[0].slice(0,10)+'.':''
+ return `<article class="bagRow">
+ <a href="${url(p)}" class="bagItem" data-card="${p.id}"><img src="./${p.images[0]}" alt="" loading="lazy"><span><small>${p.brand==='Retailer'?p.cat:p.brand}</small><strong>${p.name}</strong>${p.color==='Default'?'':p.color+' · '}${price(p)}</span></a>
+ <div class="bagChoices">${destination}<span class="bagNote">${note}</span><span class="noDestination">Retailer link unavailable</span>
+ <button data-bag-remove="${p.id}" aria-label="Remove from bag, ${p.name}">Remove</button></div></article>`
+}
+function renderBag(){
+ main.innerHTML=`<section class="bagPage"><a class="homeLink" href="#All">Continue shopping</a>
+ <h1 tabindex="-1">Shopping bag <sup>${bag.size}</sup></h1>
+ <p>Keep pieces together in this browser, separate from saved items. Nothing is reserved. Each purchase happens on the retailer’s site. Prices are from the catalog snapshot. Confirm price, size and availability there.</p>
+ ${bagError?'<p role="alert">'+bagError+'</p>':''}
+ ${bag.size?[...bag].map(s=>bagRow(bySlug.get(s))).join(''):bagError?'':'<div class="bagEmpty"><h2>Your bag is empty</h2><p>Choose Add to bag on a piece to keep it here.</p><a href="#Discover">Explore the collection</a></div>'}
+ </section>`
+}
+function syncBag(){
+ const old=[...bag].join(' '),error=bagError
+ readBag()
+ paintBag()
+ if(route==='Bag'&&(old!==[...bag].join(' ')||error!==bagError))renderBag()
+}
+
 'use strict'
 const $ = selector => document.querySelector(selector)
 const main = $('main'), modal = $('dialog')
@@ -603,11 +798,12 @@ try {
 } catch {}
 }
 restoreSaved()
+readBag()
 // The build prepends components.js, shared with the static product template.
 const idsFor=slugs=>slugs.map(slug=>bySlug.get(slug).id)
 const edits=editorial.edits.map(e=>({...e,ids:idsFor(e.pieces)}))
 const picks=idsFor(editorial.picks)
-const card=p=>productCard(p,Number(main.dataset.mode)||0,saved.has(p.id),linked(p)&&editorial.windows[p.slug])
+const card=p=>productCard(p,Number(main.dataset.mode)||0,saved.has(p.id),linked(p)&&editorial.windows[p.slug],bag.has(p.slug))
 let slide=0
 const carouselArrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
 const switcher=()=>'<div class="switch" role="group" aria-label="Product photography" title="On model shows catalog photos only"><button data-mode="0" aria-pressed="true">Product</button><button data-mode="1" aria-pressed="false">On model</button></div>'
@@ -636,6 +832,7 @@ function home(){
  <div class="controls"><button aria-label="Previous edit" data-step="-1">${carouselArrow}</button>${edits.map((e,i)=>`<button data-slide="${i}" aria-label="Show ${e.title}" aria-pressed="${i===slide}"><span></span>${e.title}</button>`).join('')}<button aria-label="Next edit" data-step="1">${carouselArrow}</button></div></section>
 ${renderHomeModules({
  future:futureStudio(),
+ stillLife:`<figure class="stillLife"><img loading="lazy" decoding="async" width="1344" height="756" src="./media/still-life.png" alt="A burgundy handbag, black slingback and folded charcoal knit on sunlit stone."><figcaption><span class="eyemark">Still life · 01</span><h2>Material study</h2><p>Editorial illustration. The objects shown are not for sale.</p></figcaption></figure>`,
  rotation:`<section class="arrivals"><div class="bar"><h2>${prefs.railTitle}</h2>${switcher()}
  <div class="paging"><button data-move="-1" aria-label="Previous products">${carouselArrow}</button><button data-move="1" aria-label="Next products">${carouselArrow}</button></div></div>
  <p class="photoNote">On model shows catalog photos only.</p>
@@ -696,7 +893,7 @@ function setMode(n){
    img.alt=p.name.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"')+', '+labels(p)[view]
  }
 }
-const titles={'Account/looks':'Saved looks',StyleDesk:'Style desk',Account:'My Account',Retailers:'Retailer picks',OffDuty:'Off Duty',AfterDark:'After Dark',ColorPlay:'Color Play',Home:'Home',All:'Shop All',Discover:'Discover',Saved:'Saved Items',Women:'Women',Men:'Men',Designers:'Designers',Tops:'Tops',Bottoms:'Bottoms',Outerwear:'Outerwear',Knitwear:'Knitwear',Shoes:'Shoes',Accessories:'Accessories',Dresses:'Dresses',Search:'Search'}
+const titles={Bag:'Shopping bag',Photo:'Photo search','Account/looks':'Saved looks',StyleDesk:'Style desk',Account:'My Account',Retailers:'Retailer picks',OffDuty:'Off Duty',AfterDark:'After Dark',ColorPlay:'Color Play',Home:'Home',All:'Shop All',Discover:'Discover',Saved:'Saved Items',Women:'Women',Men:'Men',Designers:'Designers',Tops:'Tops',Bottoms:'Bottoms',Outerwear:'Outerwear',Knitwear:'Knitwear',Shoes:'Shoes',Accessories:'Accessories',Dresses:'Dresses',Search:'Search'}
 for(const c of Object.keys(colors))titles['Color-'+c]=c+' pieces'
 let route, scope
 function listing() {
@@ -706,17 +903,18 @@ function listing() {
     if (route.startsWith('Color-'))return colorMatch(p,route.slice(6))
     if (route==='Saved') return saved.has(p.id)
     if (route==='Tops') return ['Tops','Knitwear'].includes(p.cat)
-    return ['All','Designers','Search','Discover'].includes(route)||route===p.dept||route===p.cat
+    return ['Photo','All','Designers','Search','Discover'].includes(route)||route===p.dept||route===p.cat
   })
   const select = (field,title) => `<select aria-label="${title}" data-field="${field}"><option value="">${title}</option>${[...new Set(scope.flatMap(p=>p[field]))].sort().map(v=>'<option value="'+v+'">'+v+'</option>').join('')}</select>`
   main.innerHTML = `<section class="listing ${route==='Search'?'searchPage':''}"><a class="homeLink" href="#Home">Home</a><div class="collectionHead"><div class="bar"><h1>${titles[route]}</h1>${switcher()}</div>${listingPhotos(edit)}</div>
     <div class="collectionNote">${route==='Saved'?'Saved in this browser only. ':''}On model shows catalog photos only. <span>Selected pieces link to retailers for checkout.</span></div>
     ${route==='Retailers'?'<p class="retailIntro">Select a photo for details or choose Shop at to visit the retailer.</p>':''}
+    ${route==='Photo'?photoTools():''}
     ${route==='Designers'?brandList(scope):''}
     <div class="filters"><label class="query"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input type="search" placeholder="${route==='Search'?'Search pieces, brands or colors':'Search this selection'}" aria-label="Search products"></label>
     ${route==='Search'?'<div class="suggestions"><span>Try</span>'+['Black dress','Denim','Sneakers','Cashmere'].map(t=>'<button data-term="'+t+'">'+t+'</button>').join('')+'</div>':''}
     ${select('brand','All brands')}${select('cat','All categories')}${select('dept','All departments')}
-    <select id="sort" aria-label="Sort"><option>Featured</option><option>Price ↑ by currency</option><option>Price ↓ by currency</option></select></div>
+    <select id="sort" aria-label="Sort"><option>${route==='Photo'?'Closest photos':'Featured'}</option><option>Price ↑ by currency</option><option>Price ↓ by currency</option></select></div>
     <div class="refinements" role="group" aria-label="Applied filters"></div>
     <div class="summary"><span role="status"></span>${route!=='Retailers'&&scope.some(linked)?'<button class="onlyLinked" aria-pressed="false">Retailer links only</button>':''}<button class="density" aria-pressed="false">Larger images</button><button id="reset">Clear filters</button></div><div class="grid"></div><div class="progress"></div>${ad('listing')}</section>`
   const fields = [...document.querySelectorAll('.filters input, .filters select')]
@@ -730,6 +928,7 @@ function listing() {
   $('.filters').oninput = ()=>results()
   $('#reset').onclick = () => { linksOnly=false; $('.onlyLinked')?.setAttribute('aria-pressed',false); $('.filters input').value=''; document.querySelectorAll('select').forEach(s=>s.selectedIndex=0); results() }
   results(state?.route===route?state.visible:undefined)
+  if(route==='Photo')wirePhoto()
   if(route==='Search'){
     const input=$('.filters input')
     if(!state?.filters && location.hash.startsWith('#Search/')){
@@ -893,6 +1092,8 @@ document.addEventListener('click',e=>{
   }
   if(e.target===modal || b?.matches('.close')) return modal.close()
   if(!b) return
+  if(route==='Bag'&&b.dataset.bagRemove!==undefined)return changeBag(Number(b.dataset.bagRemove),true)
+  if(b.dataset.bag!==undefined)return changeBag(Number(b.dataset.bag),b.dataset.inside==='true')
   if(b.matches('.onlyLinked')){
    linksOnly=!linksOnly
    b.setAttribute('aria-pressed',linksOnly)
@@ -922,7 +1123,7 @@ document.addEventListener('click',e=>{
   if(b.matches('[data-top]')) { $('.logo').focus({preventScroll:true}); window.scrollTo(0,0) }
   if(b.matches('[data-about]')&&editorial.partnerMode)return show('<section class="about"><h2 id="heading">Project Affiliate</h2><p>Static catalog. Prices and availability can change. '+(editorial.partnerMode==='preview'?'Fictional preview only.':'We may earn a commission when you buy through a marked affiliate link.')+' Purchases take place with the retailer. Favorites stay in this browser.</p></section>')
   if(b.matches('[data-about]')) show('<section class="about"><h2 id="heading">Project Affiliate</h2><p>This static snapshot contains '+products.length+' pieces. The original collection was captured from the public SPREEAI demo shop on December 19, 2026. The catalog is disconnected from Backroom. Prices and labels reflect the public cards. No live stock or sizing is available.</p><p>Price sorting groups dollars, euros and pounds separately. Price on request appears last. Hearts save items in this browser when storage is available. Accounts are coming soon. Selected product pages link directly to brands. No affiliate tracking or on-site checkout.</p></section>')
-  if(b.matches('[data-search]')) openSearch()
+  if(b.matches('[data-search]')) submitQuery()
   if(b.matches('.skip')) { main.focus(); main.scrollIntoView() }
   if(b.dataset.move) {
     const rail=$('.rail'), direction=Number(b.dataset.move)
@@ -950,6 +1151,23 @@ document.addEventListener('click',e=>{
     }
   }
 })
+function submitQuery(){
+ const input=$('#findPiece')
+ const term=input.value.trim()
+ if(!term)return openSearch()
+ const target='#Search/'+encodeURIComponent(term)
+ input.value=''
+ if(main.hasAttribute('data-item'))location.href='./index.html'+target
+ else if(location.hash===target){
+  $('#reset').onclick()
+  $('.filters input').value=term
+  results()
+  $('.filters input').focus()
+ }else location.hash=target
+}
+$('#findPiece').onkeydown=e=>{
+ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submitQuery()}
+}
 function openSearch(){
   if(route==='Search') $('.filters input').focus()
   else if(main.hasAttribute('data-item')) location.href='./index.html#Search'
@@ -962,6 +1180,7 @@ document.addEventListener('keydown',e=>{
   openSearch()
 })
 function render(event){
+  photoSequence++
   releaseSlot()
   stopCover()
   finishWelcome(false)
@@ -983,9 +1202,10 @@ function render(event){
     account(start)
     return
   }
+  else if(route==='Bag'){readBag();renderBag()}
   else listing()
   mountSlot()
-  if(main.dataset.mode==='1')setMode(1)
+  if(route!=='Bag'&&main.dataset.mode==='1')setMode(1)
   if(route==='StyleDesk'&&$('.desk')){
     const target=$('.desk')
     target.tabIndex=-1
@@ -999,6 +1219,7 @@ function render(event){
   }
 }
 
+paintBag()
 if(main.hasAttribute('data-item')) {
   const current=products[Number(main.dataset.item)]
   handoff()
@@ -1022,5 +1243,5 @@ function syncSaved(){
     if(el.querySelector('span')) el.querySelector('span').textContent=active?'Saved':'Save item'
   }
 }
-window.addEventListener('pageshow',e=>{if(e.persisted) syncSaved()})
-window.addEventListener('storage',e=>{if(e.key===key || e.key===null) syncSaved()})
+window.addEventListener('pageshow',e=>{if(e.persisted){syncSaved();syncBag()}})
+window.addEventListener('storage',e=>{if(e.key===key || e.key===null) syncSaved();if(e.key===bagKey||e.key===null)syncBag()})
