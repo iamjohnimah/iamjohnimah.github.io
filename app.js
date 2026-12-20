@@ -17,11 +17,11 @@ function merchantLink(p,retailer){
   const merchant=retailer ? `<a class="atBrand" data-merchant="${p.slug}" href="${p.offer?retailer[3].replaceAll('&','&amp;'):retailer[3]}" rel="${p.offer?'sponsored ':''}noreferrer" referrerpolicy="no-referrer" aria-label="${action} — ${p.name}">${action}</a>` : ''
   return merchant
 }
-function productCard(p,mode=0,active=false,retailer=false,inside=false) {
+function productCard(p,mode=0,active=false,retailer=false) {
   if(p.offer)mode=0
   const notice=p.offer?(p.offer.demo?'Fictional test · Placeholder photo':retailer?'We may earn a commission if you buy through this link.':'Retailer link unavailable'):''
   const merchant=merchantLink(p,retailer)
-  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span>${p.offer?'<small>Product photo only · '+p.offer.updated.slice(0,10)+'</small>':''}</a>${notice?'<small class="affiliateNote">'+notice+'</small>':''}${merchant}${saveButton(p,false,active)}<button class="peek" ${p.images.length===1?'hidden ':''}data-title="${p.name}" data-peek="${p.id}" aria-label="Next photo of ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 6v15h14M8 14l4-4 3 3 2-2 4 4"/></svg><span>${mode+1} / ${p.images.length}</span></button>${bagButton(p,inside)}</article>`
+  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span>${p.offer?'<small>Product photo only · '+p.offer.updated.slice(0,10)+'</small>':''}</a>${notice?'<small class="affiliateNote">'+notice+'</small>':''}${merchant}${saveButton(p,false,active)}<button class="peek" ${p.images.length===1?'hidden ':''}data-title="${p.name}" data-peek="${p.id}" aria-label="Next photo of ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 6v15h14M8 14l4-4 3 3 2-2 4 4"/></svg><span>${mode+1} / ${p.images.length}</span></button></article>`
 }
 
 
@@ -776,7 +776,7 @@ function renderBag(){
  <h1 tabindex="-1">Shopping bag <sup>${bag.size}</sup></h1>
  <p>Keep pieces together in this browser, separate from saved items. Nothing is reserved. Each purchase happens on the retailer’s site. Prices are from the catalog snapshot. Confirm price, size and availability there.</p>
  ${bagError?'<p role="alert">'+bagError+'</p>':''}
- ${bag.size?[...bag].map(s=>bagRow(bySlug.get(s))).join(''):bagError?'':'<div class="bagEmpty"><h2>Your bag is empty</h2><p>Choose Add to bag on a piece to keep it here.</p><a href="#Discover">Explore the collection</a></div>'}
+ ${bag.size?[...bag].map(s=>bagRow(bySlug.get(s))).join(''):bagError?'':'<div class="bagEmpty"><h2>Your bag is empty</h2><p>Open a product page to add a piece here.</p><a href="#Discover">Explore the collection</a></div>'}
  </section>`
 }
 function syncBag(){
@@ -803,7 +803,7 @@ readBag()
 const idsFor=slugs=>slugs.map(slug=>bySlug.get(slug).id)
 const edits=editorial.edits.map(e=>({...e,ids:idsFor(e.pieces)}))
 const picks=idsFor(editorial.picks)
-const card=p=>productCard(p,Number(main.dataset.mode)||0,saved.has(p.id),linked(p)&&editorial.windows[p.slug],bag.has(p.slug))
+const card=p=>productCard(p,Number(main.dataset.mode)||0,saved.has(p.id),linked(p)&&editorial.windows[p.slug])
 let slide=0
 const carouselArrow='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
 const switcher=()=>'<div class="switch" role="group" aria-label="Product photography" title="On model shows catalog photos only"><button data-mode="0" aria-pressed="true">Product</button><button data-mode="1" aria-pressed="false">On model</button></div>'
