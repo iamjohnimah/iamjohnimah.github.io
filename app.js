@@ -3,14 +3,17 @@ const editorial={"edits":[{"slug":"OffDuty","title":"Off Duty","line":"Outerwear
 const heart = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 6-1 12 6 18-1 26 5 21 12Z"/></svg>'
 const price=p=>p.price
 const url=p=>'./'+p.slug+'.html'
-const labels=p=>p.images.map((_,i)=>i===0?'Product':i===1?'On model':'Detail '+(i-1))
+const labels=p=>p.images.map((_,i)=>i===0?'Product':p.offer?'Detail '+i:i===1?'On model':'Detail '+(i-1))
 const photo=(p,index=0,eager=false)=>`<span class="frame"><img class="tile" loading="${eager?'eager':'lazy'}" decoding="async" alt="${p.name}, ${labels(p)[index]}" src="./${p.images[index]}"></span>`
 function saveButton(p, label=false, active=false) {
   return `<button class="save" data-id="${p.id}" aria-label="Save item, ${p.name}" aria-pressed="${active}">${heart}${label ? '<span>'+(active?'Saved':'Save item')+'</span>':''}</button>`
 }
 function productCard(p,mode=0,active=false,retailer=false) {
-  const merchant=retailer ? `<a class="atBrand" data-merchant="${p.slug}" href="${retailer[3]}" rel="noreferrer" referrerpolicy="no-referrer" aria-label="Shop at ${retailer[2]} — ${p.name}">Shop at ${retailer[2]}</a>` : ''
-  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span></a>${merchant}${saveButton(p,false,active)}<button class="peek" data-title="${p.name}" data-peek="${p.id}" aria-label="Next photo of ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 6v15h14M8 14l4-4 3 3 2-2 4 4"/></svg><span>${mode+1} / ${p.images.length}</span></button></article>`
+  if(p.offer)mode=0
+  const action=p.offer?.stock===null?'Check availability with '+retailer?.[2]:'Shop at '+retailer?.[2]
+  const notice=p.offer?(p.offer.demo?'Fictional test · Placeholder photo':retailer?'We may earn a commission if you buy through this link.':'Retailer link unavailable'):''
+  const merchant=retailer ? `<a class="atBrand" data-merchant="${p.slug}" href="${p.offer?retailer[3].replaceAll('&','&amp;'):retailer[3]}" rel="${p.offer?'sponsored ':''}noreferrer" referrerpolicy="no-referrer" aria-label="${action} — ${p.name}">${action}</a>` : ''
+  return `<article><a class="product" data-card="${p.id}" href="${url(p)}">${photo(p,mode)}<span class="meta"><b>${p.brand==="Retailer"?p.cat:p.brand}</b><small>${price(p)}</small></span><span class="itemName">${p.name}</span>${p.offer?'<small>Product photo only · '+p.offer.updated.slice(0,10)+'</small>':''}</a>${notice?'<small class="affiliateNote">'+notice+'</small>':''}${merchant}${saveButton(p,false,active)}<button class="peek" ${p.images.length===1?'hidden ':''}data-title="${p.name}" data-peek="${p.id}" aria-label="Next photo of ${p.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="15" rx="2"/><path d="M3 6v15h14M8 14l4-4 3 3 2-2 4 4"/></svg><span>${mode+1} / ${p.images.length}</span></button></article>`
 }
 
 
@@ -68,11 +71,15 @@ function gridSize(value){
 function browseRelated(p){
  const panel=$('.moreLike')
  const grid=$('.related .grid')
+ // Rehydrate related cards only on builds with separate partner records.
+ const relatedIds=editorial.partnerMode&&grid.querySelectorAll?Array.from(grid.querySelectorAll('[data-card]'),a=>Number(a.dataset.card)):[]
+ const resetRelated=()=>relatedIds.map(i=>card(products[i])).join('')
+ if(relatedIds.length)grid.innerHTML=resetRelated()
  const original=grid.innerHTML
  const options={
   category:['Similar',null],
   brand:[p.brand,products.filter(q=>q!==p&&p.brand!=='Retailer'&&p.brand===q.brand)],
-  tone:[p.color,products.filter(q=>q!==p&&p.color!=='Default'&&q.color===p.color&&q.dept===p.dept)]
+  tone:[p.color,products.filter(q=>q!==p&&p.color&&p.color!=='Default'&&q.color===p.color&&q.dept===p.dept)]
  }
  const visible=Object.entries(options).filter(([,v])=>!v[1]||v[1].length)
  if(visible.length===1)return
@@ -81,7 +88,7 @@ function browseRelated(p){
   const b=e.target.closest('[data-group]')
   if(!b)return
   const [name,list]=options[b.dataset.group]
-  grid.innerHTML=list?list.slice(0,4).map(card).join(''):original
+  grid.innerHTML=list?list.slice(0,4).map(card).join(''):relatedIds.length?resetRelated():original
   for(const el of panel.querySelectorAll('button'))el.setAttribute('aria-pressed',b===el)
   for(const el of grid.querySelectorAll('.save'))el.setAttribute('aria-pressed',saved.has(Number(el.dataset.id)))
   $('.selectionStatus').textContent=(list?Math.min(4,list.length):grid.children.length)+' pieces · '+name
@@ -239,6 +246,10 @@ const prefs=editorial.presentation
 const localDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'})
 const currentDay=()=>localDate.format(new Date())
 function validWindow(period,day=currentDay()){
+ if(period?.[4]==='affiliate'){
+  const now=Date.now()
+  return Date.parse(period[0])<=now&&now<Date.parse(period[1])
+ }
  return !!period&&period[0]<=day&&day<period[1]
 }
 let todayKey=currentDay()
@@ -327,6 +338,8 @@ function validateMerchant(a,day=currentDay()){
  const row=editorial.windows[a.dataset.merchant]
  if(validWindow(row,day)&&row[3]&&a.getAttribute('href')===row[3])return true
  if(document.activeElement===a)a.closest('article')?.querySelector('[data-card]')?.focus()
+ const note=a.closest('article')?.querySelector('.affiliateNote')
+ if(note)note.textContent='Retailer link unavailable'
  a.hidden=true
  a.removeAttribute('href')
  return false
@@ -485,11 +498,12 @@ function setMode(n){
      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
        img.animate([{opacity:0.5},{opacity:1}],{duration:180,easing:'ease-out'})
    }
-   link.dataset.position=n
+   const view=p.offer?0:n
+   link.dataset.position=view
    const counter=link.parentElement?.querySelector('.peek span')
-   if(counter)counter.textContent=(n+1)+' / '+p.images.length
-   img.src='./'+p.images[n]
-   img.alt=p.name.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"')+', '+labels(p)[n]
+   if(counter)counter.textContent=(view+1)+' / '+p.images.length
+   img.src='./'+p.images[view]
+   img.alt=p.name.replaceAll('&amp;','&').replaceAll('&#x27;',"'").replaceAll('&quot;','"')+', '+labels(p)[view]
  }
 }
 const titles={'Account/looks':'Saved looks',StyleDesk:'Style desk',Account:'My Account',Retailers:'Retailer picks',OffDuty:'Off Duty',AfterDark:'After Dark',ColorPlay:'Color Play',Home:'Home',All:'Shop All',Discover:'Discover',Saved:'Saved Items',Women:'Women',Men:'Men',Designers:'Designers',Tops:'Tops',Bottoms:'Bottoms',Outerwear:'Outerwear',Knitwear:'Knitwear',Shoes:'Shoes',Accessories:'Accessories',Dresses:'Dresses',Search:'Search'}
@@ -714,6 +728,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.slide!==undefined)changeSlide(Number(b.dataset.slide))
   if(b.dataset.mode!==undefined)setMode(Number(b.dataset.mode))
   if(b.matches('[data-top]')) { $('.logo').focus({preventScroll:true}); window.scrollTo(0,0) }
+  if(b.matches('[data-about]')&&editorial.partnerMode)return show('<section class="about"><h2 id="heading">Project Affiliate</h2><p>Static catalog. Prices and availability can change. '+(editorial.partnerMode==='preview'?'Fictional preview only.':'We may earn a commission when you buy through a marked affiliate link.')+' Purchases take place with the retailer. Favorites stay in this browser.</p></section>')
   if(b.matches('[data-about]')) show('<section class="about"><h2 id="heading">Project Affiliate</h2><p>This static snapshot contains '+products.length+' pieces. The original collection was captured from the public SPREEAI demo shop on December 19, 2026. The catalog is disconnected from Backroom. Prices and labels reflect the public cards. No live stock or sizing is available.</p><p>Price sorting groups dollars, euros and pounds separately. Price on request appears last. Hearts save items in this browser when storage is available. Accounts are coming soon. Selected product pages link directly to brands. No affiliate tracking or on-site checkout.</p></section>')
   if(b.matches('[data-search]')) openSearch()
   if(b.matches('.skip')) { main.focus(); main.scrollIntoView() }
