@@ -21,6 +21,9 @@
 }
 ::selection{color:var(--canvas);background:var(--ink)}
 
+/* Editorial film stock. Set grain to 0 to remove the texture across the shop. */
+:root{--grain:.046;--scrim:#000000ac;--shadowEdge:#000000d9}
+
 *{box-sizing:border-box}
 :root{--gutter:max(4vw,(100vw - 1680px)/2);--gap:clamp(12px,1.5vw,30px)}
 body{margin:0;color:var(--ink);font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -1118,6 +1121,143 @@ article .save:focus-visible,article .peek:focus-visible,.switch button:focus-vis
 }
 @media(forced-colors:active){:is(button,a,select,input,summary):focus-visible{outline:3px solid Highlight!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* One reusable, local film texture. Paper sits behind text, portraits below captions.
+   Product cards, zoom, side-by-side, video and top-layer dialogs stay clean. */
+body,header,footer,.portrait{isolation:isolate}
+body::before,header::before,footer::before,.portrait::after{
+ content:"";position:absolute;inset:0;pointer-events:none;user-select:none;
+ background-image:url("./media/grain.png");opacity:var(--grain);z-index:-1
+}
+body::before{position:fixed}
+header,footer{position:relative}
+.portrait::after{z-index:0}
+@media(prefers-reduced-transparency:reduce),(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce),(forced-colors:active),(update:slow),print{
+ body::before,header::before,footer::before,.portrait::after{content:none}
+}
+@media(prefers-reduced-transparency:reduce){
+ body dialog:has(.studio)::backdrop{background:var(--deep);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(min-width:1000px){
+ header .mast{min-height:clamp(74px,6.3vw,100px);padding-inline:2.4vw}
+ header .cats{justify-content:safe center;gap:clamp(16px,2vw,38px)}
+ header .cats a,header .mast nav a,header .tools a,header .tools button{font-size:12px;letter-spacing:.055em;text-transform:uppercase}
+ header .cats a{padding-block:12px;min-height:44px;display:flex;align-items:center}
+}
+.portrait{position:relative;display:grid;place-items:center;width:100%;height:100%;overflow:hidden;background:var(--surface);color:var(--muted);font-size:13px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--crop,50% 12%)}
+/* Paired edge-to-edge covers. Only the shopping link intercepts the pictures. */
+main .hero{max-width:none}
+.hero .campaign{
+ position:relative;isolation:isolate;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100%;
+ height:clamp(480px,51vw,90svh);min-height:480px;background:var(--deep);color:var(--photoText)
+}
+.hero .campaign .look,.hero .campaign .look:last-child{
+ display:block;position:relative;grid-area:auto;height:100%;width:100%;margin:0;box-shadow:none;color:inherit;animation:none
+}
+.hero .campaign .look::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(transparent 18%,var(--scrim) 48%,var(--shadowEdge))}
+.captionBlock{position:absolute;inset:auto 0 10%;text-align:center;z-index:2;pointer-events:none}
+.captionBlock .issue{display:inline-block;background:var(--scrim);padding:4px 10px;font-size:11px;letter-spacing:.2em;font-weight:600;text-transform:uppercase}
+.captionBlock h1{font:400 min(8.2vw,13svh,136px)/1.05 var(--display);letter-spacing:.015em;text-transform:uppercase;margin:6px 0}
+.captionBlock h1 span[aria-hidden]{display:block;transform:scaleX(.74)}
+.captionBlock p{font-size:clamp(15px,1.15vw,20px);line-height:1.4;text-wrap:balance;margin:auto;max-width:45ch}
+.storyLink{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:22px;
+ background:var(--photoText);color:var(--deep);padding:0 36px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;pointer-events:auto}
+.storyLink:hover{background:var(--deep);color:var(--photoText)}
+.creditLine{position:absolute;z-index:1;bottom:22px;left:3vw;width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ font-size:13px;text-decoration:underline;text-underline-offset:4px;line-height:2}
+.look:last-child .creditLine{left:auto;right:3vw;text-align:right}
+.hero .controls{border-bottom:1px solid var(--line)}
+.hero .controls button{height:52px}
+main .shelf{display:flex;gap:10px;margin:clamp(24px,3vw,60px) 0;padding:3px 2.4vw 8px;overflow:auto;scroll-snap-type:x proximity;scroll-padding-inline:2.4vw}
+main .shelf a{flex:1 0 116px;display:block;text-align:center;background:transparent;padding:0;scroll-snap-align:start;font-size:13px;font-weight:500}
+.shelf .portrait{aspect-ratio:4/5;height:auto}
+.shelf a>span:last-child{display:grid;align-items:center;min-height:44px}
+main .editorial{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:2px;margin:0}
+main .editorial a{height:clamp(330px,56vw,900px)}
+main .editorial a>span:last-child{
+ display:block;position:absolute;inset:auto 0 0;transform:none;width:100%;padding:18% 5% 6%;text-align:center;line-height:1.2;
+ font-size:clamp(30px,4vw,84px);background:linear-gradient(transparent,var(--scrim) 63%,var(--shadowEdge));
+ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em
+}
+.editorial a:focus-visible::after{z-index:2}
+main .arrivals,main .listing,main .related,main .palette{margin-inline:2.4vw}
+main .arrivals .rail,.listing .grid,.related .grid,.palette .grid{column-gap:clamp(5px,.64vw,12px)}
+@media(min-width:1100px){.arrivals .rail article{flex-basis:calc((100% - 4 * clamp(5px,.64vw,12px))/5)}}
+main :is(.listing,.related,.arrivals,.palette) article .meta{margin:13px 6px 3px}
+main :is(.listing,.related,.arrivals,.palette) article .itemName{display:block;padding-inline:6px}
+main :is(.listing,.related,.arrivals,.palette) .atBrand{margin-left:2px}
+main .film{margin-inline:0;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+main .adSlot{border-inline:0;background:var(--paper)}
+/* A small linked preview of the collection before filtering. */
+main .listing{margin-top:24px}
+.collectionHead{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-block:14px 24px}
+.collectionHead .bar{flex:1;min-width:0;flex-wrap:wrap;gap:16px;margin:0;padding:0}
+.collectionHead .bar h1{margin:0;white-space:normal}
+.collectionPreview{display:flex;gap:6px}
+.collectionPreview a{display:block;position:relative;width:clamp(110px,12vw,190px);aspect-ratio:1/1.04}
+.collectionPreview a>span:last-child{position:absolute;inset:auto 0 0;padding:24% 9px 9px;line-height:1.4;font-size:12px;color:var(--photoText);background:linear-gradient(transparent,var(--shadowEdge) 66%);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+main .listing .filters{padding-block:16px;border-block:1px solid var(--line)}
+.searchPage .query{background:var(--paper);padding-inline:14px}
+main .pdp{gap:clamp(24px,5vw,96px)}
+.pdp .info .buyArea{margin-top:24px}
+.pdp .info .unavailable{background:var(--paper);border:0;padding:18px}
+.pdp .info .primary,.pdp .info .save{border-radius:0}
+.pdp .info>small{font-weight:600}
+@media(min-width:1000px){
+ main .pdp{grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr)}
+ .pdp .gallery{grid-template-columns:13% minmax(0,1fr);gap:10px}
+ .pdp .info{padding-top:2vw}
+}
+footer .footGrid .identity{display:contents}
+footer .footGrid .identity img{width:min(92%,1240px)}
+footer .footGrid nav strong{text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+@media(max-width:950px){
+ .collectionHead{display:block}
+ .collectionPreview{display:none}
+ .hero .campaign{height:clamp(480px,64vw,620px)}
+ .captionBlock{bottom:14%}
+ .captionBlock h1{font-size:min(10vw,84px)}
+ main .film{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .hero .campaign{height:clamp(408px,109vw,580px);min-height:408px;grid-template-rows:100%}
+ .hero .campaign .look::before{background:linear-gradient(transparent 15%,var(--scrim) 44%,var(--shadowEdge))}
+ .captionBlock{bottom:16%;padding-inline:12px}
+ .captionBlock h1{font-size:min(12vw,78px);margin:6px 0}
+ .captionBlock p{font-size:14px;padding-inline:10px}
+ .storyLink{min-height:46px;margin-top:14px;padding-inline:26px}
+ .creditLine{bottom:8px;font-size:11px;width:90%;line-height:3}
+ .hero .controls button{height:48px}
+ main .shelf{gap:6px;margin:18px 0 12px;padding-inline:12px}
+ main .shelf a{flex:0 0 clamp(102px,29vw,150px);font-size:12px}
+ main .editorial a{height:72vw}
+ main .editorial a>span:last-child{font-size:clamp(21px,6vw,38px);padding:32% 0 16px;letter-spacing:0}
+ main .arrivals,main .listing,main .related,main .palette{margin-inline:12px}
+ .listing .collectionHead{margin-block:10px 16px}
+ main .pdp .gallery{max-width:100%}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .portrait img{transition:transform .7s var(--ease)}
+ a:hover>.portrait img{transform:scale(1.035)}
+}
+@media(forced-colors:active){
+ .captionBlock,.creditLine,.editorial a>span:last-child,.collectionPreview a>span:last-child{background:Canvas;color:CanvasText}
+ .storyLink{border:1px solid LinkText}
+}
+
+main[data-item] .shelf{border-top:1px solid var(--line);padding-top:var(--space)}
+main[data-item] .viewer .compare,main .switch button{min-height:44px}
+main .searchPage .suggestions button{min-height:44px;border-radius:0}
+main .empty .shelf a{margin:0}
+@media(max-width:760px){
+ .listing .collectionHead .bar{grid-template-columns:minmax(0,1fr);justify-items:start}
+ .listing .collectionHead .bar h1{grid-column:1;grid-row:1}
+ .listing .collectionHead .switch{grid-column:1;grid-row:2}
+ .pdp .gallery .thumbs{gap:6px}
+ .pdp .gallery .thumbs button{min-width:48px}
+}
 
 /* Native dialog owns focus containment, inert backdrop and Escape. */
 dialog:has(.studio){
